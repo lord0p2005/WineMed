@@ -2,8 +2,10 @@
 
 Source of truth: `prototype/prompts.py` (generation, critic, judge).
 The judge system prompt is mirrored verbatim in `src/lib/judge.ts`.
-**All calls use temperature 0 and strict JSON output.** A critic pass never
-approves a question — every question stays `draft` until a human approves it.
+**Provider: Google Gemini** (`generateContent`, temperature 0, structured JSON via
+`responseSchema`). The provider-neutral shapes in `prompts.py` are converted to
+Gemini's schema format by `to_gemini_schema()`. A critic pass never approves a
+question — every question stays `draft` until a human approves it.
 
 ## (a) Question generation from a text chunk
 
@@ -37,8 +39,8 @@ EXCERPT (pages {pages}):
 Write {n_questions} questions from this excerpt. Output JSON only, matching the schema.
 ```
 
-Output schema: `schemas/generation-response.schema.json` (API-facing strict
-subset in `prompts.py::GENERATION_API_SCHEMA`).
+Output schema: `schemas/generation-response.schema.json` (Gemini `responseSchema`
+derived from `prompts.py::GENERATION_API_SCHEMA` via `to_gemini_schema()`).
 
 ## (b) Critic pass
 

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "neuro-001",
+    "prompt_text": "Name a cause of a third nerve palsy.",
+    "topic": "neurology",
+    "subtopic": "cranial nerves",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept vascular (pupil-sparing), compressive (pupil-involving aneurysm), herniation, cavernous sinus, demyelinating and traumatic causes. A sixth nerve palsy cause alone is not specific: accept only if it also affects CN III.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "posterior communicating artery aneurysm", "aliases": ["pcom aneurysm", "posterior communicating aneurysm", "berry aneurysm", "pupil involving aneurysm"], "weight": 25 },
+      { "answer": "diabetes mellitus", "aliases": ["diabetes", "diabetic microvascular palsy", "pupil sparing third nerve palsy", "microvascular ischemia"], "weight": 20 },
+      { "answer": "hypertension", "aliases": ["hypertensive microvascular disease", "high blood pressure"], "weight": 20 },
+      { "answer": "uncal herniation", "aliases": ["raised intracranial pressure", "transtentorial herniation", "raised icp", "herniation"], "weight": 35 },
+      { "answer": "cavernous sinus lesion", "aliases": ["cavernous sinus thrombosis", "cavernous sinus tumor", "cavernous sinus syndrome"], "weight": 40 },
+      { "answer": "trauma", "aliases": ["head injury", "skull base fracture", "traumatic nerve injury"], "weight": 30 },
+      { "answer": "multiple sclerosis", "aliases": ["ms", "demyelination"], "weight": 40 },
+      { "answer": "midbrain stroke", "aliases": ["brainstem infarct", "midbrain infarction", "weber syndrome", "benedikt syndrome"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "neuro-002",
+    "prompt_text": "Name a feature of Parkinson's disease.",
+    "topic": "neurology",
+    "subtopic": "movement disorders",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept motor and recognized non-motor features. An intention tremor is cerebellar, not parkinsonian (resting tremor): incorrect. Hyperreflexia is not a feature: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "resting tremor", "aliases": ["pill rolling tremor", "4-6 hz tremor", "tremor at rest"], "weight": 10 },
+      { "answer": "bradykinesia", "aliases": ["slowness of movement", "slow movement", "hypokinesia"], "weight": 10 },
+      { "answer": "rigidity", "aliases": ["cogwheel rigidity", "lead pipe rigidity", "increased tone"], "weight": 12 },
+      { "answer": "postural instability", "aliases": ["falls", "balance problems", "impaired postural reflexes"], "weight": 20 },
+      { "answer": "shuffling gait", "aliases": ["festinating gait", "small steps", "reduced arm swing", "stooped gait"], "weight": 15 },
+      { "answer": "masked facies", "aliases": ["hypomimia", "expressionless face", "reduced blinking"], "weight": 25 },
+      { "answer": "micrographia", "aliases": ["small handwriting", "progressively smaller writing"], "weight": 30 },
+      { "answer": "anosmia", "aliases": ["loss of smell", "hyposmia", "reduced smell"], "weight": 35 },
+      { "answer": "rem sleep behavior disorder", "aliases": ["rem sleep behaviour disorder", "acting out dreams", "rbd"], "weight": 40 },
+      { "answer": "constipation", "aliases": ["autonomic dysfunction", "bowel dysfunction"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "neuro-003",
+    "prompt_text": "Name a cause of peripheral neuropathy.",
+    "topic": "neurology",
+    "subtopic": "peripheral nerves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept metabolic, toxic, nutritional, inflammatory, hereditary and infective causes. A stroke causes upper motor neuron signs, not peripheral neuropathy: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "diabetes mellitus", "aliases": ["diabetes", "diabetic neuropathy", "dm"], "weight": 10 },
+      { "answer": "alcohol", "aliases": ["alcohol excess", "alcoholic neuropathy", "chronic alcoholism"], "weight": 15 },
+      { "answer": "vitamin b12 deficiency", "aliases": ["b12 deficiency", "cobalamin deficiency", "pernicious anemia"], "weight": 25 },
+      { "answer": "hypothyroidism", "aliases": ["underactive thyroid", "myxedema"], "weight": 30 },
+      { "answer": "chemotherapy", "aliases": ["vincristine", "cisplatin", "paclitaxel", "oxaliplatin", "chemo induced neuropathy"], "weight": 30 },
+      { "answer": "guillain barre syndrome", "aliases": ["gbs", "acute inflammatory demyelinating polyneuropathy", "aidp"], "weight": 25 },
+      { "answer": "charcot marie tooth disease", "aliases": ["cmt", "hereditary motor sensory neuropathy", "hmsn"], "weight": 45 },
+      { "answer": "amyloidosis", "aliases": ["amyloid neuropathy"], "weight": 45 },
+      { "answer": "uremia", "aliases": ["uraemia", "chronic kidney disease", "renal failure", "ckd"], "weight": 35 },
+      { "answer": "hiv", "aliases": ["hiv infection", "human immunodeficiency virus"], "weight": 40 },
+      { "answer": "isoniazid", "aliases": ["inh", "isoniazid without pyridoxine"], "weight": 35 },
+      { "answer": "lead poisoning", "aliases": ["lead toxicity", "heavy metal poisoning", "arsenic"], "weight": 50 }
+    ]
+  },
+  {
+    "id": "neuro-004",
+    "prompt_text": "Name a sign of an upper motor neuron lesion.",
+    "topic": "neurology",
+    "subtopic": "localization",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept UMN signs. Fasciculations, marked muscle wasting and areflexia are LOWER motor neuron signs: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hyperreflexia", "aliases": ["brisk reflexes", "increased reflexes", "exaggerated deep tendon reflexes"], "weight": 12 },
+      { "answer": "spasticity", "aliases": ["increased tone", "spastic tone", "velocity dependent tone", "clasp knife rigidity"], "weight": 15 },
+      { "answer": "babinski sign", "aliases": ["extensor plantar response", "upgoing plantar", "positive babinski", "extensor plantar reflex"], "weight": 15 },
+      { "answer": "clonus", "aliases": ["ankle clonus", "sustained clonus"], "weight": 25 },
+      { "answer": "weakness without wasting", "aliases": ["pyramidal weakness", "weakness with preserved bulk", "no significant atrophy"], "weight": 20 },
+      { "answer": "pronator drift", "aliases": ["arm drift", "pronation drift"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "neuro-005",
+    "prompt_text": "Name a sign of a lower motor neuron lesion.",
+    "topic": "neurology",
+    "subtopic": "localization",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept LMN signs. Hyperreflexia, spasticity and Babinski sign are UPPER motor neuron signs: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "muscle wasting", "aliases": ["atrophy", "muscle atrophy", "denervation atrophy"], "weight": 12 },
+      { "answer": "fasciculations", "aliases": ["muscle twitching", "visible twitches", "fasciculation"], "weight": 20 },
+      { "answer": "hyporeflexia", "aliases": ["areflexia", "reduced reflexes", "absent reflexes", "diminished reflexes"], "weight": 12 },
+      { "answer": "flaccid weakness", "aliases": ["flaccidity", "reduced tone", "hypotonia", "low tone"], "weight": 15 },
+      { "answer": "fibrillations on emg", "aliases": ["emg fibrillations", "denervation on emg", "positive sharp waves"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "neuro-006",
+    "prompt_text": "Name a cause of raised intracranial pressure.",
+    "topic": "neurology",
+    "subtopic": "raised icp",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept mass lesions, CSF disorders, vascular, infective and idiopathic causes. Migraine alone does not raise ICP: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "brain tumor", "aliases": ["intracranial tumor", "space occupying lesion", "brain mass", "cerebral tumor"], "weight": 15 },
+      { "answer": "hydrocephalus", "aliases": ["obstructive hydrocephalus", "communicating hydrocephalus", "csf obstruction"], "weight": 20 },
+      { "answer": "intracranial hemorrhage", "aliases": ["intracerebral hemorrhage", "subdural hematoma", "extradural hematoma", "brain bleed", "subarachnoid hemorrhage"], "weight": 20 },
+      { "answer": "cerebral edema", "aliases": ["brain swelling", "cerebral oedema", "vasogenic edema"], "weight": 15 },
+      { "answer": "meningitis", "aliases": ["encephalitis", "cns infection", "meningoencephalitis"], "weight": 30 },
+      { "answer": "idiopathic intracranial hypertension", "aliases": ["iih", "pseudotumor cerebri", "benign intracranial hypertension"], "weight": 30 },
+      { "answer": "cerebral venous sinus thrombosis", "aliases": ["venous sinus thrombosis", "cvst", "dural sinus thrombosis"], "weight": 40 },
+      { "answer": "head trauma", "aliases": ["traumatic brain injury", "head injury", "tbi"], "weight": 20 },
+      { "answer": "brain abscess", "aliases": ["cerebral abscess", "intracranial abscess"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "neuro-007",
+    "prompt_text": "Name a feature of multiple sclerosis.",
+    "topic": "neurology",
+    "subtopic": "demyelination",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept clinical and investigational features of MS. A resting tremor is parkinsonian, not typical of MS: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "optic neuritis", "aliases": ["painful visual loss", "retrobulbar neuritis", "unilateral visual loss"], "weight": 15 },
+      { "answer": "internuclear ophthalmoplegia", "aliases": ["ino", "bilateral ino", "mlf lesion"], "weight": 35 },
+      { "answer": "lhermitte sign", "aliases": ["lhermitte's sign", "electric shock on neck flexion", "barber chair phenomenon"], "weight": 35 },
+      { "answer": "uhthoff phenomenon", "aliases": ["uhthoff's phenomenon", "heat induced worsening", "worse with hot bath"], "weight": 40 },
+      { "answer": "sensory symptoms", "aliases": ["numbness", "paresthesia", "paraesthesia", "sensory disturbance"], "weight": 15 },
+      { "answer": "spastic weakness", "aliases": ["weakness", "spastic paraparesis", "limb weakness", "pyramidal signs"], "weight": 15 },
+      { "answer": "bladder dysfunction", "aliases": ["urinary urgency", "urinary retention", "neurogenic bladder"], "weight": 20 },
+      { "answer": "ataxia", "aliases": ["cerebellar signs", "intention tremor", "dysarthria", "unsteadiness"], "weight": 20 },
+      { "answer": "dissemination in time and space", "aliases": ["lesions separated in time and space", "mcdonald criteria", "relapsing remitting course"], "weight": 25 },
+      { "answer": "oligoclonal bands", "aliases": ["csf oligoclonal bands", "ocbs", "intrathecal igg synthesis"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "neuro-008",
+    "prompt_text": "Name a precipitant of delirium in an elderly patient.",
+    "topic": "neurology",
+    "subtopic": "cognition",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept acute precipitants of delirium (infection, drugs, metabolic, environmental). Dementia is a chronic predisposing factor, not an acute precipitant; accept only as novel with low weight.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "infection", "aliases": ["uti", "urinary tract infection", "pneumonia", "sepsis", "chest infection"], "weight": 10 },
+      { "answer": "medication", "aliases": ["opiates", "anticholinergics", "benzodiazepines", "polypharmacy", "sedatives", "opioids"], "weight": 15 },
+      { "answer": "electrolyte disturbance", "aliases": ["hyponatremia", "hypercalcemia", "hyponatraemia", "dehydration electrolyte imbalance"], "weight": 20 },
+      { "answer": "dehydration", "aliases": ["fluid depletion", "hypovolemia", "poor fluid intake"], "weight": 15 },
+      { "answer": "urinary retention or constipation", "aliases": ["urinary retention", "constipation", "fecal impaction", "faecal impaction"], "weight": 25 },
+      { "answer": "hypoxia", "aliases": ["low oxygen", "respiratory failure", "hypoxemia"], "weight": 20 },
+      { "answer": "stroke", "aliases": ["acute stroke", "cva", "intracranial event"], "weight": 30 },
+      { "answer": "alcohol withdrawal", "aliases": ["withdrawal", "delirium tremens", "benzodiazepine withdrawal"], "weight": 30 },
+      { "answer": "pain", "aliases": ["uncontrolled pain", "severe pain", "post operative pain"], "weight": 25 },
+      { "answer": "sleep deprivation", "aliases": ["environmental change", "icu environment", "sensory deprivation", "ward move"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "neuro-009",
+    "prompt_text": "Name a sign of cerebellar syndrome.",
+    "topic": "neurology",
+    "subtopic": "cerebellum",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the DANISH mnemonic features (dysdiadochokinesia, ataxia, nystagmus, intention tremor, scanning dysarthria, hypotonia). A resting tremor is parkinsonian: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ataxia", "aliases": ["gait ataxia", "truncal ataxia", "unsteady gait", "limb ataxia"], "weight": 12 },
+      { "answer": "intention tremor", "aliases": ["cerebellar tremor", "tremor worse near target", "action tremor"], "weight": 20 },
+      { "answer": "dysdiadochokinesia", "aliases": ["impaired rapid alternating movements", "dysdiadochokinesis", "impaired ram"], "weight": 30 },
+      { "answer": "nystagmus", "aliases": ["horizontal nystagmus", "gaze evoked nystagmus"], "weight": 15 },
+      { "answer": "scanning dysarthria", "aliases": ["staccato speech", "slurred speech", "cerebellar dysarthria", "dysarthria"], "weight": 25 },
+      { "answer": "hypotonia", "aliases": ["reduced tone", "low tone", "pendular reflexes"], "weight": 25 },
+      { "answer": "past pointing", "aliases": ["dysmetria", "overshooting target", "finger nose dysmetria"], "weight": 30 },
+      { "answer": "heel shin ataxia", "aliases": ["impaired heel shin test", "heel to shin impairment"], "weight": 20 },
+      { "answer": "broad based gait", "aliases": ["wide based gait", "staggering gait", "drunken gait"], "weight": 15 }
+    ]
+  },
+  {
+    "id": "neuro-010",
+    "prompt_text": "Name a risk factor for stroke.",
+    "topic": "neurology",
+    "subtopic": "cerebrovascular",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept established modifiable and non-modifiable stroke risk factors. Migraine without aura is a weak association; accept as novel with low weight. Hypotension is not a typical risk factor: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypertension", "aliases": ["high blood pressure", "htn", "uncontrolled hypertension"], "weight": 8 },
+      { "answer": "smoking", "aliases": ["cigarette smoking", "tobacco use"], "weight": 12 },
+      { "answer": "diabetes mellitus", "aliases": ["diabetes", "dm", "type 2 diabetes"], "weight": 15 },
+      { "answer": "atrial fibrillation", "aliases": ["af", "afib", "cardioembolic source"], "weight": 15 },
+      { "answer": "hyperlipidemia", "aliases": ["high cholesterol", "dyslipidemia", "hyperlipidaemia", "raised ldl"], "weight": 18 },
+      { "answer": "carotid stenosis", "aliases": ["carotid artery disease", "carotid atherosclerosis", "carotid plaque"], "weight": 30 },
+      { "answer": "prior tia or stroke", "aliases": ["previous stroke", "transient ischemic attack", "tia", "previous tia"], "weight": 20 },
+      { "answer": "obesity", "aliases": ["high bmi", "central obesity", "overweight"], "weight": 20 },
+      { "answer": "excess alcohol", "aliases": ["heavy drinking", "alcohol misuse", "binge drinking"], "weight": 25 },
+      { "answer": "family history", "aliases": ["genetic predisposition", "family history of stroke"], "weight": 20 },
+      { "answer": "patent foramen ovale", "aliases": ["pfo", "paradoxical embolism"], "weight": 40 },
+      { "answer": "sickle cell disease", "aliases": ["sickle cell", "scd", "sickle cell anemia"], "weight": 40 }
+    ]
+  }
+]

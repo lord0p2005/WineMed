@@ -1,9 +1,11 @@
 /**
- * Server-side LLM answer judge (step 4). Temperature 0, strict JSON,
- * cross-field validation, and the exact prompt mirrored in prototype/prompts.py.
+ * Server-side LLM answer judge (step 4) — Google Gemini.
+ * Temperature 0, structured JSON via responseSchema, cross-field validation,
+ * deterministic cache. Prompt mirrored in prototype/prompts.py.
  * NEVER import this from client code — the API key stays on the server.
+ *
+ * Env: GEMINI_API_KEY (or GOOGLE_API_KEY), GEMINI_JUDGE_MODEL (default gemini-2.5-flash).
  */
-import OpenAI from "openai";
 import type { AnswerEntry, JudgeResult, Question } from "./types";
 import { normalizeAnswer } from "./normalize";
 
@@ -29,21 +31,17 @@ export function buildJudgeUserPrompt(question: Question, answer: string): string
   ].join("\n");
 }
 
-/** JSON Schema for OpenAI structured outputs (strict object, all fields required). */
-export const JUDGE_RESPONSE_SCHEMA = {
-  name: "judge_response",
-  strict: true,
-  schema: {
-    type: "object",
-    additionalProperties: false,
-    required: ["verdict", "matched_key", "weight", "rationale"],
-    properties: {
-      verdict: { type: "string", enum: ["match", "novel", "incorrect"] },
-      matched_key: { type: ["string", "null"] },
-      weight: { type: "integer", minimum: 0, maximum: 100 },
-      rationale: { type: ["string", "null"] },
-    },
+/** Gemini responseSchema (OpenAPI subset: uppercase types, nullable flag). */
+export const GEMINI_JUDGE_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    verdict: { type: "STRING", enum: ["match", "novel", "incorrect"] },
+    matched_key: { type: "STRING", nullable: true },
+    weight: { type: "INTEGER" },
+    rationale: { type: "STRING", nullable: true },
   },
+  required: ["verdict", "matched_key", "weight", "rationale"],
+  propertyOrdering: ["verdict", "matched_key", "weight", "rationale"],
 } as const;
 
 /**
@@ -87,34 +85,49 @@ export function validateJudgeResponse(obj: unknown, key: AnswerEntry[]): JudgeRe
   return { verdict: "incorrect", matched_key: null, weight: 0, rationale: (o.rationale as string | null) ?? null };
 }
 
-export function judgeEnabled(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+function apiKey(): string | undefined {
+  return process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 }
 
-let client: OpenAI | null = null;
-function getClient(): OpenAI {
-  if (!client) client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  return client;
+export function judgeEnabled(): boolean {
+  return Boolean(apiKey());
 }
+
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 /** One judge call. Throws on API/parse/validation failure — caller must not cache failures. */
 export async function judgeAnswer(question: Question, answer: string): Promise<JudgeResult> {
-  const model = process.env.OPENAI_JUDGE_MODEL || "gpt-4o-mini";
-  const completion = await getClient().chat.completions.create({
-    model,
-    temperature: 0,
-    max_tokens: 300,
-    response_format: { type: "json_schema", json_schema: JUDGE_RESPONSE_SCHEMA },
-    messages: [
-      { role: "system", content: JUDGE_SYSTEM_PROMPT },
-      { role: "user", content: buildJudgeUserPrompt(question, answer) },
-    ],
+  const key = apiKey();
+  if (!key) throw new Error("GEMINI_API_KEY is not set");
+  const model = process.env.GEMINI_JUDGE_MODEL || "gemini-2.5-flash";
+
+  const res = await fetch(`${GEMINI_BASE}/${model}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    signal: AbortSignal.timeout(20_000),
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: JUDGE_SYSTEM_PROMPT }] },
+      contents: [{ role: "user", parts: [{ text: buildJudgeUserPrompt(question, answer) }] }],
+      generationConfig: {
+        temperature: 0,
+        maxOutputTokens: 300,
+        responseMimeType: "application/json",
+        responseSchema: GEMINI_JUDGE_SCHEMA,
+      },
+    }),
   });
-  const content = completion.choices[0]?.message?.content;
-  if (!content) throw new Error("judge returned empty content");
+  if (!res.ok) {
+    throw new Error(`Gemini judge HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[];
+  };
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts?.map((p) => p.text ?? "").join("");
+  if (!text) throw new Error("judge returned empty content");
   let parsed: unknown;
   try {
-    parsed = JSON.parse(content);
+    parsed = JSON.parse(text);
   } catch {
     throw new Error("judge returned non-JSON content");
   }

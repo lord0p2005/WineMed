@@ -12,6 +12,7 @@ export async function GET() {
       date: daily.date,
       mode: daily.mode,
       judgeEnabled: daily.judgeEnabled,
+      bank: daily.bank,
       questions: daily.questions,
     });
   } catch (err) {

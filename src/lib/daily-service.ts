@@ -8,9 +8,13 @@ import { RECENT_EXCLUSION_DAYS, selectDailyQuestions, todayUTC } from "./daily";
 import { judgeEnabled } from "./judge";
 import type { DailyResponse, PublicQuestion, Question } from "./types";
 
-const g = globalThis as unknown as {
-  __medroundDaily?: Map<string, { questions: Question[]; mode: "demo" | "live" }>;
-};
+interface CacheEntry {
+  questions: Question[];
+  mode: "demo" | "live";
+  bank: { questions: number; topics: number };
+}
+
+const g = globalThis as unknown as { __medroundDaily?: Map<string, CacheEntry> };
 function cache() {
   if (!g.__medroundDaily) g.__medroundDaily = new Map();
   return g.__medroundDaily;
@@ -24,10 +28,14 @@ export async function getDaily(date: string = todayUTC()): Promise<DailyResponse
       date,
       mode: cached.mode,
       judgeEnabled: judgeEnabled(),
+      bank: cached.bank,
       questions: cached.questions.map(toPublic),
       full: cached.questions,
     };
   }
+
+  const eligible = await store.getEligibleQuestions();
+  const bank = { questions: eligible.length, topics: new Set(eligible.map((q) => q.topic)).size };
 
   let ids: string[];
   let full: Question[];
@@ -39,7 +47,6 @@ export async function getDaily(date: string = todayUTC()): Promise<DailyResponse
     full = loaded.filter((q): q is Question => q !== null);
     if (full.length !== ids.length) throw new Error("Persisted daily set references missing questions");
   } else {
-    const eligible = await store.getEligibleQuestions();
     ids = selectDailyQuestions(date, eligible, {
       excludeRecentDays: store.mode === "live" ? RECENT_EXCLUSION_DAYS : undefined,
     });
@@ -51,13 +58,19 @@ export async function getDaily(date: string = todayUTC()): Promise<DailyResponse
     if (store.mode === "live") await store.markUsed(ids, date);
   }
 
-  cache().set(date, { questions: full, mode: store.mode });
-  // Keep only a few days in memory.
+  cache().set(date, { questions: full, mode: store.mode, bank });
   for (const key of cache().keys()) {
     if (key < date) cache().delete(key);
   }
 
-  return { date, mode: store.mode, judgeEnabled: judgeEnabled(), questions: full.map(toPublic), full };
+  return {
+    date,
+    mode: store.mode,
+    judgeEnabled: judgeEnabled(),
+    bank,
+    questions: full.map(toPublic),
+    full,
+  };
 }
 
 function toPublic(q: Question): PublicQuestion {

@@ -6,7 +6,7 @@ independent critic pass (temp 0) → evidence-quote verification → draft JSON.
 EVERY output question is status="draft"; a critic pass is not approval.
 
 Usage:
-    export OPENAI_API_KEY=sk-...
+    export GEMINI_API_KEY=...
     python ingest.py lecture.pdf --max-chunks 2 --per-chunk 2 -o drafts.json
     python ingest.py lecture.pdf --dry-run        # extract/chunk only, no API calls
 
@@ -21,18 +21,22 @@ import hashlib
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import jsonschema
 
 from prompts import (
-    CRITIC_API_SCHEMA,
     CRITIC_SYSTEM,
-    GENERATION_API_SCHEMA,
+    GEMINI_CRITIC_SCHEMA,
+    GEMINI_GENERATION_SCHEMA,
     GENERATION_SYSTEM,
     critic_user,
     generation_user,
 )
+
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schemas"
 
@@ -96,20 +100,36 @@ def squash_ws(s: str) -> str:
 
 # ── LLM calls ─────────────────────────────────────────────────────────
 
-def call_json(client, model: str, system: str, user: str, api_schema: dict) -> dict:
-    completion = client.chat.completions.create(
-        model=model,
-        temperature=0,
-        response_format={"type": "json_schema", "json_schema": api_schema},
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
+def call_json(model: str, system: str, user: str, gemini_schema: dict, api_key: str) -> dict:
+    """One Gemini generateContent call: temperature 0, structured JSON output."""
+    url = f"{GEMINI_BASE}/{model}:generateContent"
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {
+            "temperature": 0,
+            "responseMimeType": "application/json",
+            "responseSchema": gemini_schema,
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST",
     )
-    content = completion.choices[0].message.content
-    if not content:
-        raise RuntimeError("LLM returned empty content")
-    return json.loads(content)
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError(f"Gemini HTTP {e.code}: {detail}") from e
+    candidates = data.get("candidates") or [{}]
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts)
+    if not text:
+        raise RuntimeError("Gemini returned empty content")
+    return json.loads(text)
 
 
 def verify_evidence(question: dict, chunk_text: str) -> list[str]:
@@ -137,7 +157,7 @@ def main() -> int:
     ap.add_argument("--max-chunks", type=int, default=2, help="Cost guard: process at most N chunks (default 2)")
     ap.add_argument("--per-chunk", type=int, default=2, help="Questions requested per chunk (default 2)")
     ap.add_argument("--max-chars", type=int, default=3500, help="Chunk size in characters (default 3500)")
-    ap.add_argument("--model", default="gpt-4o-mini", help="Generation model")
+    ap.add_argument("--model", default="gemini-2.5-flash", help="Generation model (Gemini)")
     ap.add_argument("--critic-model", default=None, help="Critic model (defaults to --model)")
     ap.add_argument("--dry-run", action="store_true", help="Extract and chunk only; no API calls")
     args = ap.parse_args()
@@ -167,12 +187,10 @@ def main() -> int:
 
     import os
 
-    if not os.environ.get("OPENAI_API_KEY"):
-        print("error: OPENAI_API_KEY is not set (or use --dry-run).", file=sys.stderr)
+    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not api_key:
+        print("error: GEMINI_API_KEY is not set (or use --dry-run).", file=sys.stderr)
         return 1
-    from openai import OpenAI
-
-    client = OpenAI()
     critic_model = args.critic_model or args.model
     gen_schema = load_schema("generation-response.schema.json")
     critic_schema = load_schema("critic-response.schema.json")
@@ -184,8 +202,8 @@ def main() -> int:
         label = pages_label(chunk["pages"])
         print(f"chunk {ci} (pages {label}): generating {args.per_chunk} questions…")
         gen = call_json(
-            client, args.model, GENERATION_SYSTEM,
-            generation_user(chunk["text"], label, args.per_chunk), GENERATION_API_SCHEMA,
+            args.model, GENERATION_SYSTEM,
+            generation_user(chunk["text"], label, args.per_chunk), GEMINI_GENERATION_SCHEMA, api_key,
         )
         n_calls += 1
         jsonschema.validate(gen, gen_schema)
@@ -193,8 +211,8 @@ def main() -> int:
         for qi, q in enumerate(gen["questions"][: args.per_chunk]):
             print(f"  question {qi}: critic pass…")
             critic = call_json(
-                client, critic_model, CRITIC_SYSTEM,
-                critic_user(chunk["text"], label, json.dumps(q, ensure_ascii=False)), CRITIC_API_SCHEMA,
+                critic_model, CRITIC_SYSTEM,
+                critic_user(chunk["text"], label, json.dumps(q, ensure_ascii=False)), GEMINI_CRITIC_SCHEMA, api_key,
             )
             n_calls += 1
             jsonschema.validate(critic, critic_schema)

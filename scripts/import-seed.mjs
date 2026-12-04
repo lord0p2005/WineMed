@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Import the 50-question cardiology seed into Supabase as DRAFTS.
+ * Import every data/questions/*.json file into Supabase as DRAFTS.
  * Usage: NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run import-seed
  * Nothing goes live until a human approves it at /review.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -17,7 +17,10 @@ if (!url || !key) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const bank = JSON.parse(readFileSync(join(here, "../data/questions.cardiology.json"), "utf8"));
+const dir = join(here, "../data/questions");
+const files = readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith("_")).sort();
+const bank = files.flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+
 const sb = createClient(url, key, { auth: { persistSession: false } });
 
 const rows = bank.map((q) => ({
@@ -41,4 +44,4 @@ if (error) {
   console.error("Import failed:", error.message);
   process.exit(1);
 }
-console.log(`Imported ${rows.length} draft questions. Review them at /review before going live.`);
+console.log(`Imported ${rows.length} draft questions from ${files.length} topic file(s). Review at /review before going live.`);

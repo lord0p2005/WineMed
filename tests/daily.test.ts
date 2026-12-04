@@ -32,6 +32,12 @@ describe("selectDailyQuestions", () => {
     expect(diffs.filter((d) => d === "foundation").length).toBeGreaterThanOrEqual(2);
   });
 
+  it("mixes topics across the multi-topic bank (≥4 distinct topics)", () => {
+    const ids = selectDailyQuestions("2026-12-04", bank);
+    const topics = new Set(ids.map((id) => bank.find((q) => q.id === id)!.topic));
+    expect(topics.size).toBeGreaterThanOrEqual(4);
+  });
+
   it("fails visibly instead of publishing a partial set", () => {
     expect(() => selectDailyQuestions("2026-12-04", bank.slice(0, 5))).toThrow();
   });

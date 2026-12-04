@@ -1,23 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { seedQuestions } from "../src/lib/questions";
+import { bankStats, seedQuestions } from "../src/lib/questions";
 import { validateQuestionBank } from "../src/lib/validate";
-import raw from "../data/questions.cardiology.json";
 
-describe("cardiology seed bank (build step 1)", () => {
-  it("contains exactly 50 validated questions", () => {
-    const bank = validateQuestionBank(raw as unknown);
-    expect(bank).toHaveLength(50);
+describe("question database (repo = DB)", () => {
+  it("loads 100 validated questions across multiple topic files", () => {
+    const bank = seedQuestions();
+    expect(bank.length).toBe(100);
+    expect(() => validateQuestionBank(bank as unknown)).not.toThrow();
+    const stats = bankStats();
+    expect(stats.questions).toBe(100);
+    expect(stats.topics).toBeGreaterThanOrEqual(6);
   });
 
-  it("is all cardiology, all unreviewed drafts", () => {
+  it("covers cardiology plus at least five other topics", () => {
+    const topics = new Set(seedQuestions().map((q) => q.topic));
+    expect(topics.has("cardiology")).toBe(true);
+    for (const t of ["pharmacology", "respiratory", "gastroenterology", "neurology", "endocrinology"]) {
+      expect(topics.has(t)).toBe(true);
+    }
+  });
+
+  it("is all unreviewed drafts from manual curation", () => {
     for (const q of seedQuestions()) {
-      expect(q.topic).toBe("cardiology");
       expect(q.status).toBe("draft");
       expect(q.source).toBe("manual");
     }
   });
 
-  it("has unique ids and ≥3 answers per question with weights 1–100", () => {
+  it("has unique ids across ALL files and ≥3 answers with weights 1–100", () => {
     const ids = new Set<string>();
     for (const q of seedQuestions()) {
       expect(ids.has(q.id)).toBe(false);
@@ -35,8 +45,8 @@ describe("cardiology seed bank (build step 1)", () => {
     const bank = seedQuestions();
     const student = bank.filter((q) => q.difficulty === "student").length;
     const foundation = bank.filter((q) => q.difficulty === "foundation").length;
-    expect(student).toBeGreaterThanOrEqual(15);
-    expect(foundation).toBeGreaterThanOrEqual(15);
+    expect(student).toBeGreaterThanOrEqual(30);
+    expect(foundation).toBeGreaterThanOrEqual(20);
   });
 
   it("every question carries a judge rubric", () => {

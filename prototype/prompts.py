@@ -75,101 +75,111 @@ def judge_user(prompt_text: str, difficulty: str, answer_key_json: str, rubric: 
     )
 
 
-# ── Strict-mode API schemas (OpenAI structured outputs subset) ────────
-# Local validation uses the fuller files in ../schemas; these API-facing
-# schemas avoid keywords unsupported by strict mode (minLength, minItems...).
+# ── Provider-neutral JSON Schemas + Gemini conversion ─────────────────
+# Local validation uses the fuller files in ../schemas. The shapes below are
+# converted to Gemini's responseSchema (OpenAPI subset: uppercase types,
+# nullable flag) by to_gemini_schema(). Unsupported keywords (minLength,
+# minItems, additionalProperties, minimum/maximum) are dropped for the API call;
+# local jsonschema validation still enforces them.
 
 _ANSWER_ENTRY = {
     "type": "object",
-    "additionalProperties": False,
     "required": ["answer", "aliases", "weight"],
     "properties": {
         "answer": {"type": "string"},
         "aliases": {"type": "array", "items": {"type": "string"}},
-        "weight": {"type": "integer", "minimum": 1, "maximum": 100},
+        "weight": {"type": "integer"},
     },
 }
 
 GENERATION_API_SCHEMA = {
-    "name": "generation_response",
-    "strict": True,
-    "schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["questions"],
-        "properties": {
-            "questions": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["prompt_text", "topic", "difficulty", "answer_key", "judge_rubric", "evidence"],
-                    "properties": {
-                        "prompt_text": {"type": "string"},
-                        "topic": {"type": "string"},
-                        "difficulty": {"type": "string", "enum": ["student", "foundation"]},
-                        "answer_key": {"type": "array", "items": _ANSWER_ENTRY},
-                        "judge_rubric": {"type": "string"},
-                        "evidence": {
-                            "type": "array",
-                            "items": {
-                                "type": "object",
-                                "additionalProperties": False,
-                                "required": ["quote", "page"],
-                                "properties": {
-                                    "quote": {"type": "string"},
-                                    "page": {"type": "integer"},
-                                },
+    "type": "object",
+    "required": ["questions"],
+    "properties": {
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["prompt_text", "topic", "difficulty", "answer_key", "judge_rubric", "evidence"],
+                "properties": {
+                    "prompt_text": {"type": "string"},
+                    "topic": {"type": "string"},
+                    "difficulty": {"type": "string", "enum": ["student", "foundation"]},
+                    "answer_key": {"type": "array", "items": _ANSWER_ENTRY},
+                    "judge_rubric": {"type": "string"},
+                    "evidence": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["quote", "page"],
+                            "properties": {
+                                "quote": {"type": "string"},
+                                "page": {"type": "integer"},
                             },
                         },
                     },
                 },
-            }
-        },
+            },
+        }
     },
 }
 
 CRITIC_API_SCHEMA = {
-    "name": "critic_response",
-    "strict": True,
-    "schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["pass", "issues", "notes"],
-        "properties": {
-            "pass": {"type": "boolean"},
-            "issues": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["type", "detail"],
-                    "properties": {
-                        "type": {
-                            "type": "string",
-                            "enum": ["ambiguity", "incorrect_answer", "unsupported", "weight_implausible", "other"],
-                        },
-                        "detail": {"type": "string"},
+    "type": "object",
+    "required": ["pass", "issues", "notes"],
+    "properties": {
+        "pass": {"type": "boolean"},
+        "issues": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["type", "detail"],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": ["ambiguity", "incorrect_answer", "unsupported", "weight_implausible", "other"],
                     },
+                    "detail": {"type": "string"},
                 },
             },
-            "notes": {"type": "string"},
         },
+        "notes": {"type": "string"},
     },
 }
 
 JUDGE_API_SCHEMA = {
-    "name": "judge_response",
-    "strict": True,
-    "schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["verdict", "matched_key", "weight", "rationale"],
-        "properties": {
-            "verdict": {"type": "string", "enum": ["match", "novel", "incorrect"]},
-            "matched_key": {"type": ["string", "null"]},
-            "weight": {"type": "integer", "minimum": 0, "maximum": 100},
-            "rationale": {"type": ["string", "null"]},
-        },
+    "type": "object",
+    "required": ["verdict", "matched_key", "weight", "rationale"],
+    "properties": {
+        "verdict": {"type": "string", "enum": ["match", "novel", "incorrect"]},
+        "matched_key": {"type": ["string", "null"]},
+        "weight": {"type": "integer"},
+        "rationale": {"type": ["string", "null"]},
     },
 }
+
+
+def to_gemini_schema(schema: dict) -> dict:
+    """Convert a JSON-Schema-ish shape to Gemini's responseSchema format."""
+    t = schema.get("type")
+    if isinstance(t, list):  # e.g. ["string", "null"] → nullable STRING
+        non_null = [x for x in t if x != "null"]
+        out = to_gemini_schema({**schema, "type": non_null[0] if non_null else "string"})
+        out["nullable"] = True
+        return out
+    out: dict = {"type": str(t).upper()}
+    if "enum" in schema:
+        out["enum"] = schema["enum"]
+    if "properties" in schema:
+        out["properties"] = {k: to_gemini_schema(v) for k, v in schema["properties"].items()}
+        if "required" in schema:
+            out["required"] = schema["required"]
+        out["propertyOrdering"] = list(schema["properties"].keys())
+    if "items" in schema:
+        out["items"] = to_gemini_schema(schema["items"])
+    return out
+
+
+GEMINI_GENERATION_SCHEMA = to_gemini_schema(GENERATION_API_SCHEMA)
+GEMINI_CRITIC_SCHEMA = to_gemini_schema(CRITIC_API_SCHEMA)
+GEMINI_JUDGE_SCHEMA = to_gemini_schema(JUDGE_API_SCHEMA)

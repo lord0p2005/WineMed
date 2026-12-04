@@ -1,0 +1,207 @@
+[
+  {
+    "id": "resp-001",
+    "prompt_text": "Name a cause of finger clubbing.",
+    "topic": "respiratory",
+    "subtopic": "signs",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept respiratory, cardiac, gastrointestinal and other established causes of clubbing. COPD alone does NOT cause clubbing (look for cancer/bronchiectasis): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "lung cancer", "aliases": ["bronchial carcinoma", "lung malignancy", "bronchogenic carcinoma"], "weight": 12 },
+      { "answer": "bronchiectasis", "aliases": [], "weight": 25 },
+      { "answer": "cystic fibrosis", "aliases": ["cf", "mucoviscidosis"], "weight": 30 },
+      { "answer": "pulmonary fibrosis", "aliases": ["idiopathic pulmonary fibrosis", "ipf", "interstitial lung disease", "fibrosing alveolitis"], "weight": 25 },
+      { "answer": "empyema", "aliases": ["lung abscess", "chronic lung suppuration"], "weight": 40 },
+      { "answer": "mesothelioma", "aliases": ["pleural mesothelioma"], "weight": 45 },
+      { "answer": "infective endocarditis", "aliases": ["subacute bacterial endocarditis", "sbe", "ie"], "weight": 30 },
+      { "answer": "inflammatory bowel disease", "aliases": ["crohn disease", "ulcerative colitis", "ibd", "crohns"], "weight": 40 },
+      { "answer": "cirrhosis", "aliases": ["chronic liver disease", "primary biliary cirrhosis", "hepatic cirrhosis"], "weight": 45 },
+      { "answer": "cyanotic congenital heart disease", "aliases": ["right to left shunt", "fallot tetralogy"], "weight": 35 },
+      { "answer": "thyroid acropachy", "aliases": ["graves disease", "thyrotoxicosis"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "resp-002",
+    "prompt_text": "Name a spirometry feature of asthma.",
+    "topic": "respiratory",
+    "subtopic": "investigations",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept obstructive spirometry with reversibility/variability. A reduced FEV1/FVC ratio alone is obstruction (also COPD) but acceptable; fixed obstruction without reversibility suggests COPD. Restrictive pattern is incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "obstructive pattern", "aliases": ["reduced fev1 fvc ratio", "fev1 fvc below 0.7", "reduced fev1/fvc", "obstruction"], "weight": 12 },
+      { "answer": "bronchodilator reversibility", "aliases": ["reversible obstruction", "significant reversibility", "fev1 improves with salbutamol", "reversibility"], "weight": 15 },
+      { "answer": "peak flow variability", "aliases": ["diurnal peak flow variation", "variable peak expiratory flow", "pef variability"], "weight": 20 },
+      { "answer": "air trapping", "aliases": ["raised residual volume", "increased rv", "hyperinflation on lung volumes"], "weight": 35 },
+      { "answer": "normal dlco", "aliases": ["normal gas transfer", "normal or raised dlco", "preserved transfer factor"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "resp-003",
+    "prompt_text": "Name a cause of pleural effusion.",
+    "topic": "respiratory",
+    "subtopic": "pleura",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept transudative and exudative causes. Pneumothorax is air, not fluid: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "heart failure", "aliases": ["cardiac failure", "congestive heart failure", "lv failure"], "weight": 10 },
+      { "answer": "pneumonia", "aliases": ["parapneumonic effusion", "chest infection", "lung infection"], "weight": 15 },
+      { "answer": "malignancy", "aliases": ["lung cancer", "metastatic disease", "malignant effusion", "mesothelioma"], "weight": 18 },
+      { "answer": "pulmonary embolism", "aliases": ["pe", "lung clot"], "weight": 30 },
+      { "answer": "tuberculosis", "aliases": ["tb", "tuberculous pleuritis"], "weight": 30 },
+      { "answer": "cirrhosis", "aliases": ["hepatic hydrothorax", "liver failure"], "weight": 35 },
+      { "answer": "nephrotic syndrome", "aliases": ["hypoalbuminemia", "hypoalbuminaemia", "low albumin"], "weight": 35 },
+      { "answer": "pancreatitis", "aliases": ["pancreatic pleural effusion"], "weight": 40 },
+      { "answer": "rheumatoid arthritis", "aliases": ["ra", "rheumatoid pleuritis"], "weight": 45 },
+      { "answer": "systemic lupus erythematosus", "aliases": ["sle", "lupus", "lupus pleuritis"], "weight": 45 },
+      { "answer": "hypothyroidism", "aliases": ["myxedema", "myxoedema"], "weight": 50 },
+      { "answer": "esophageal rupture", "aliases": ["boerhaave syndrome", "oesophageal rupture"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "resp-004",
+    "prompt_text": "Name an examination finding in pneumothorax.",
+    "topic": "respiratory",
+    "subtopic": "signs",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept signs of air in the pleural space. Dull percussion suggests effusion/consolidation, not pneumothorax: incorrect. Bronchial breathing suggests consolidation: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "reduced breath sounds", "aliases": ["absent breath sounds", "decreased air entry", "reduced air entry"], "weight": 12 },
+      { "answer": "hyperresonant percussion", "aliases": ["hyperresonance", "hyper resonant chest", "increased resonance"], "weight": 20 },
+      { "answer": "reduced chest expansion", "aliases": ["decreased expansion on affected side", "asymmetric chest expansion"], "weight": 20 },
+      { "answer": "tachycardia", "aliases": ["fast heart rate", "raised heart rate"], "weight": 15 },
+      { "answer": "subcutaneous emphysema", "aliases": ["surgical emphysema", "crepitus", "subcutaneous air"], "weight": 40 },
+      { "answer": "respiratory distress", "aliases": ["tachypnea", "tachypnoea", "breathlessness", "increased work of breathing"], "weight": 12 }
+    ]
+  },
+  {
+    "id": "resp-005",
+    "prompt_text": "Name a risk factor for lung cancer.",
+    "topic": "respiratory",
+    "subtopic": "oncology",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept established risk factors. Asthma is not an established lung cancer risk factor: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "smoking", "aliases": ["cigarette smoking", "tobacco", "passive smoking", "second hand smoke"], "weight": 8 },
+      { "answer": "asbestos exposure", "aliases": ["asbestos", "asbestosis"], "weight": 25 },
+      { "answer": "radon exposure", "aliases": ["radon gas", "radon"], "weight": 35 },
+      { "answer": "family history", "aliases": ["genetic predisposition", "first degree relative with lung cancer"], "weight": 25 },
+      { "answer": "copd", "aliases": ["chronic obstructive pulmonary disease", "emphysema", "chronic lung disease"], "weight": 20 },
+      { "answer": "occupational carcinogens", "aliases": ["arsenic", "chromium", "nickel", "silica", "diesel exhaust"], "weight": 40 },
+      { "answer": "air pollution", "aliases": ["particulate matter", "outdoor pollution"], "weight": 30 },
+      { "answer": "pulmonary fibrosis", "aliases": ["idiopathic pulmonary fibrosis", "ipf", "lung scarring"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "resp-006",
+    "prompt_text": "Name a cause of hemoptysis.",
+    "topic": "respiratory",
+    "subtopic": "symptoms",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causes of coughing blood from the lower respiratory tract. Hematemesis (GI bleeding) is a different symptom: incorrect. Epistaxis is upper airway: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "bronchitis", "aliases": ["acute bronchitis", "respiratory infection", "chest infection"], "weight": 12 },
+      { "answer": "lung cancer", "aliases": ["bronchial carcinoma", "lung malignancy"], "weight": 15 },
+      { "answer": "tuberculosis", "aliases": ["tb", "pulmonary tb"], "weight": 25 },
+      { "answer": "bronchiectasis", "aliases": [], "weight": 25 },
+      { "answer": "pulmonary embolism", "aliases": ["pe", "pulmonary infarction"], "weight": 30 },
+      { "answer": "mitral stenosis", "aliases": ["ms", "rheumatic mitral stenosis"], "weight": 40 },
+      { "answer": "granulomatosis with polyangiitis", "aliases": ["gpa", "wegener granulomatosis", "wegeners", "pulmonary vasculitis"], "weight": 40 },
+      { "answer": "goodpasture syndrome", "aliases": ["anti gbm disease", "anti glomerular basement membrane disease"], "weight": 50 },
+      { "answer": "pneumonia", "aliases": ["lung infection", "necrotizing pneumonia"], "weight": 15 },
+      { "answer": "cystic fibrosis", "aliases": ["cf"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "resp-007",
+    "prompt_text": "Name a clinical feature of COPD.",
+    "topic": "respiratory",
+    "subtopic": "copd",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept symptoms and signs of COPD. Clubbing is NOT a feature of COPD (suggests cancer/bronchiectasis): incorrect. Significant reversibility suggests asthma: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "progressive dyspnea", "aliases": ["breathlessness", "shortness of breath", "exertional dyspnea", "dyspnoea"], "weight": 12 },
+      { "answer": "chronic productive cough", "aliases": ["smokers cough", "chronic cough with sputum", "productive cough"], "weight": 12 },
+      { "answer": "wheeze", "aliases": ["wheezing", "expiratory wheeze"], "weight": 15 },
+      { "answer": "smoking history", "aliases": ["heavy smoking", "tobacco exposure", "pack year history"], "weight": 10 },
+      { "answer": "barrel chest", "aliases": ["hyperinflated chest", "increased ap diameter"], "weight": 30 },
+      { "answer": "pursed lip breathing", "aliases": ["pursed lips", "breathing through pursed lips"], "weight": 35 },
+      { "answer": "reduced breath sounds", "aliases": ["quiet chest", "decreased air entry", "prolonged expiration"], "weight": 20 },
+      { "answer": "hyperinflated chest x ray", "aliases": ["flattened diaphragms", "hyperinflation on cxr", "increased lung volumes"], "weight": 25 },
+      { "answer": "frequent exacerbations", "aliases": ["recurrent chest infections", "infective exacerbations"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "resp-008",
+    "prompt_text": "Name an organism causing community-acquired pneumonia.",
+    "topic": "respiratory",
+    "subtopic": "infection",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept typical and atypical CAP organisms. Pseudomonas is typically hospital-acquired or in bronchiectasis/CF: accept only as novel with low weight. Candida pneumonia is very rare: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "streptococcus pneumoniae", "aliases": ["strep pneumoniae", "pneumococcus", "s pneumoniae"], "weight": 10 },
+      { "answer": "mycoplasma pneumoniae", "aliases": ["mycoplasma", "atypical pneumonia"], "weight": 25 },
+      { "answer": "haemophilus influenzae", "aliases": ["h influenzae", "haemophilus", "h flu"], "weight": 20 },
+      { "answer": "legionella pneumophila", "aliases": ["legionella", "legionnaires disease"], "weight": 35 },
+      { "answer": "chlamydia pneumoniae", "aliases": ["chlamydophila pneumoniae", "chlamydia"], "weight": 40 },
+      { "answer": "staphylococcus aureus", "aliases": ["staph aureus", "s aureus", "post influenza staph"], "weight": 30 },
+      { "answer": "moraxella catarrhalis", "aliases": ["moraxella"], "weight": 40 },
+      { "answer": "respiratory virus", "aliases": ["influenza", "flu virus", "rsv", "sars cov 2", "adenovirus"], "weight": 20 },
+      { "answer": "klebsiella pneumoniae", "aliases": ["klebsiella", "friedlander pneumonia"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "resp-009",
+    "prompt_text": "Name a cause of pulmonary fibrosis.",
+    "topic": "respiratory",
+    "subtopic": "ild",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept idiopathic, drug-induced, environmental, radiation and connective tissue disease causes. Asthma and COPD do not cause pulmonary fibrosis: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "idiopathic pulmonary fibrosis", "aliases": ["ipf", "idiopathic", "cryptogenic fibrosing alveolitis"], "weight": 12 },
+      { "answer": "amiodarone", "aliases": ["amiodarone lung", "amiodarone toxicity"], "weight": 30 },
+      { "answer": "methotrexate", "aliases": ["methotrexate pneumonitis"], "weight": 35 },
+      { "answer": "bleomycin", "aliases": ["bleomycin lung"], "weight": 40 },
+      { "answer": "asbestos exposure", "aliases": ["asbestosis", "asbestos"], "weight": 30 },
+      { "answer": "radiation", "aliases": ["radiotherapy", "radiation pneumonitis", "chest radiation"], "weight": 35 },
+      { "answer": "connective tissue disease", "aliases": ["rheumatoid arthritis", "systemic sclerosis", "scleroderma", "sle", "myositis"], "weight": 25 },
+      { "answer": "hypersensitivity pneumonitis", "aliases": ["extrinsic allergic alveolitis", "farmers lung", "bird fanciers lung", "mold exposure"], "weight": 30 },
+      { "answer": "nitrofurantoin", "aliases": ["nitrofurantoin lung"], "weight": 45 },
+      { "answer": "busulfan", "aliases": ["busulfan lung", "cyclophosphamide"], "weight": 50 }
+    ]
+  },
+  {
+    "id": "resp-010",
+    "prompt_text": "Name a component of the CURB-65 score.",
+    "topic": "respiratory",
+    "subtopic": "pneumonia",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept any single component: Confusion, Urea >7 mmol/L, Respiratory rate >=30, Blood pressure (systolic <90 or diastolic <=60), age >=65. Oxygen saturation and temperature are NOT components: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "confusion", "aliases": ["new confusion", "altered mental status", "abbreviated mental test"], "weight": 15 },
+      { "answer": "urea above 7", "aliases": ["raised urea", "urea > 7 mmol/l", "blood urea nitrogen raised", "urea"], "weight": 25 },
+      { "answer": "respiratory rate 30 or more", "aliases": ["rr >= 30", "tachypnea", "respiratory rate", "raised respiratory rate"], "weight": 20 },
+      { "answer": "low blood pressure", "aliases": ["systolic below 90", "diastolic 60 or less", "hypotension", "sbp < 90", "dbp <= 60"], "weight": 20 },
+      { "answer": "age 65 or older", "aliases": ["age >= 65", "age over 65", "elderly", "65 years"], "weight": 15 }
+    ]
+  }
+]

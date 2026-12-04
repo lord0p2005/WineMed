@@ -1,0 +1,212 @@
+[
+  {
+    "id": "endo-001",
+    "prompt_text": "Name a cause of hypercalcemia.",
+    "topic": "endocrinology",
+    "subtopic": "calcium",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept established causes (primary hyperparathyroidism and malignancy account for most). Hypoparathyroidism causes HYPOcalcemia: incorrect. Vitamin D deficiency causes hypocalcemia: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "primary hyperparathyroidism", "aliases": ["hyperparathyroidism", "parathyroid adenoma", "raised pth"], "weight": 12 },
+      { "answer": "malignancy", "aliases": ["bone metastases", "pthrp secretion", "humoral hypercalcemia of malignancy", "myeloma", "lung cancer"], "weight": 12 },
+      { "answer": "vitamin d excess", "aliases": ["vitamin d toxicity", "hypervitaminosis d", "calcitriol excess"], "weight": 35 },
+      { "answer": "sarcoidosis", "aliases": ["granulomatous disease", "tb", "granulomatous 1 alpha hydroxylase"], "weight": 35 },
+      { "answer": "thiazide diuretic", "aliases": ["thiazides", "hydrochlorothiazide", "bendroflumethiazide"], "weight": 30 },
+      { "answer": "milk alkali syndrome", "aliases": ["calcium carbonate excess", "antacid excess"], "weight": 50 },
+      { "answer": "immobilization", "aliases": ["prolonged bed rest", "immobilisation", "paget disease"], "weight": 45 },
+      { "answer": "familial hypocalciuric hypercalcemia", "aliases": ["fhh", "familial benign hypercalcemia", "casr mutation"], "weight": 50 },
+      { "answer": "thyrotoxicosis", "aliases": ["hyperthyroidism", "overactive thyroid"], "weight": 45 },
+      { "answer": "addison disease", "aliases": ["adrenal insufficiency", "addison's disease"], "weight": 50 },
+      { "answer": "lithium", "aliases": ["lithium therapy", "lithium carbonate"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "endo-002",
+    "prompt_text": "Name a symptom of hyperthyroidism.",
+    "topic": "endocrinology",
+    "subtopic": "thyroid",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept symptoms of thyrotoxicosis. Weight gain, cold intolerance and constipation are features of HYPOthyroidism: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "weight loss", "aliases": ["losing weight", "weight loss despite appetite"], "weight": 10 },
+      { "answer": "heat intolerance", "aliases": ["feeling hot", "intolerance to heat", "sweating"], "weight": 15 },
+      { "answer": "palpitations", "aliases": ["racing heart", "awareness of heartbeat", "tachycardia"], "weight": 12 },
+      { "answer": "tremor", "aliases": ["fine tremor", "shaky hands", "hand tremor"], "weight": 15 },
+      { "answer": "anxiety", "aliases": ["irritability", "nervousness", "restlessness", "agitation"], "weight": 15 },
+      { "answer": "diarrhea", "aliases": ["diarrhoea", "frequent stools", "loose stools"], "weight": 20 },
+      { "answer": "insomnia", "aliases": ["poor sleep", "sleep disturbance"], "weight": 25 },
+      { "answer": "oligomenorrhea", "aliases": ["oligomenorrhoea", "light periods", "menstrual disturbance", "amenorrhea"], "weight": 35 },
+      { "answer": "proximal myopathy", "aliases": ["proximal muscle weakness", "difficulty climbing stairs", "muscle weakness"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "endo-003",
+    "prompt_text": "Name a sign of hypothyroidism.",
+    "topic": "endocrinology",
+    "subtopic": "thyroid",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept signs of hypothyroidism. Tachycardia, heat intolerance and weight loss are features of HYPO's opposite (hyperthyroidism): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "bradycardia", "aliases": ["slow heart rate", "slow pulse"], "weight": 15 },
+      { "answer": "dry skin", "aliases": ["coarse skin", "rough skin", "dry coarse skin"], "weight": 12 },
+      { "answer": "cold intolerance", "aliases": ["feeling cold", "intolerance to cold"], "weight": 12 },
+      { "answer": "weight gain", "aliases": ["increased weight", "weight increase"], "weight": 12 },
+      { "answer": "constipation", "aliases": ["slow bowels", "reduced bowel frequency"], "weight": 15 },
+      { "answer": "delayed relaxation of reflexes", "aliases": ["slow relaxing reflexes", "hung up reflexes", "delayed ankle jerk", "wolffman sign"], "weight": 35 },
+      { "answer": "hair loss", "aliases": ["thinning hair", "loss of outer third of eyebrows", "madarosis", "alopecia"], "weight": 20 },
+      { "answer": "hoarse voice", "aliases": ["husky voice", "deep voice", "hoarseness"], "weight": 35 },
+      { "answer": "periorbital edema", "aliases": ["puffy face", "periorbital oedema", "myxedema", "puffy eyes"], "weight": 35 },
+      { "answer": "carpal tunnel syndrome", "aliases": ["carpal tunnel", "median nerve compression"], "weight": 40 },
+      { "answer": "goiter", "aliases": ["goitre", "enlarged thyroid", "thyroid swelling"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "endo-004",
+    "prompt_text": "Name a cause of Cushing's syndrome.",
+    "topic": "endocrinology",
+    "subtopic": "adrenal",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept exogenous and endogenous causes of cortisol excess. Addison's disease is cortisol DEFICIENCY: incorrect. Distinguish Cushing's disease (pituitary ACTH) as a subset.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "exogenous corticosteroids", "aliases": ["steroid therapy", "prednisolone", "iatrogenic steroids", "long term steroids", "glucocorticoid therapy"], "weight": 10 },
+      { "answer": "pituitary adenoma", "aliases": ["cushing disease", "cushing's disease", "acth secreting pituitary adenoma", "pituitary acth"], "weight": 20 },
+      { "answer": "adrenal adenoma", "aliases": ["adrenal tumor", "cortisol secreting adenoma", "adrenal cortical adenoma"], "weight": 30 },
+      { "answer": "ectopic acth", "aliases": ["small cell lung cancer", "ectopic acth syndrome", "bronchial carcinoid", "paraneoplastic acth"], "weight": 35 },
+      { "answer": "adrenal carcinoma", "aliases": ["adrenocortical carcinoma", "adrenal cancer"], "weight": 45 },
+      { "answer": "macronodular adrenal hyperplasia", "aliases": ["adrenal hyperplasia", "bilateral adrenal hyperplasia", "micronodular adrenal disease"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "endo-005",
+    "prompt_text": "Name a feature of acromegaly.",
+    "topic": "endocrinology",
+    "subtopic": "pituitary",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept features of growth hormone excess in adults. Short stature is the opposite (GH deficiency in childhood): incorrect. Features of Cushing's without GH context are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "enlarged hands and feet", "aliases": ["big hands", "increased ring size", "increased shoe size", "spade like hands"], "weight": 15 },
+      { "answer": "prognathism", "aliases": ["protruding jaw", "enlarged jaw", "mandibular overgrowth"], "weight": 25 },
+      { "answer": "frontal bossing", "aliases": ["prominent forehead", "enlarged frontal sinuses", "supraorbital ridge"], "weight": 25 },
+      { "answer": "macroglossia", "aliases": ["enlarged tongue", "big tongue"], "weight": 30 },
+      { "answer": "spaced teeth", "aliases": ["dental separation", "widely spaced teeth", "diastema"], "weight": 35 },
+      { "answer": "carpal tunnel syndrome", "aliases": ["carpal tunnel", "median nerve entrapment"], "weight": 30 },
+      { "answer": "excessive sweating", "aliases": ["hyperhidrosis", "sweating", "oily skin"], "weight": 20 },
+      { "answer": "hypertension", "aliases": ["high blood pressure", "raised bp"], "weight": 20 },
+      { "answer": "diabetes mellitus", "aliases": ["impaired glucose tolerance", "insulin resistance", "hyperglycemia"], "weight": 25 },
+      { "answer": "bitemporal hemianopia", "aliases": ["visual field defect", "optic chiasm compression", "pituitary mass effect"], "weight": 35 },
+      { "answer": "obstructive sleep apnea", "aliases": ["osa", "sleep apnea", "sleep apnoea"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "endo-006",
+    "prompt_text": "Name a cause of hypoglycemia in a patient with diabetes.",
+    "topic": "endocrinology",
+    "subtopic": "diabetes",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept treatment-related and physiological causes of hypoglycemia in diabetes. Metformin alone rarely causes hypoglycemia: incorrect as a sole cause. Missed insulin causes HYPERglycemia: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "insulin excess", "aliases": ["too much insulin", "insulin overdose", "insulin dosing error"], "weight": 12 },
+      { "answer": "sulfonylurea", "aliases": ["gliclazide", "glimepiride", "glibenclamide", "sulphonylurea", "sulfonylureas"], "weight": 15 },
+      { "answer": "missed meals", "aliases": ["skipped meals", "fasting", "not eating", "reduced carbohydrate intake"], "weight": 12 },
+      { "answer": "exercise", "aliases": ["unplanned exercise", "physical activity", "increased exertion"], "weight": 15 },
+      { "answer": "alcohol", "aliases": ["alcohol intake", "binge drinking", "alcohol without food"], "weight": 25 },
+      { "answer": "renal failure", "aliases": ["ckd", "renal impairment", "reduced insulin clearance"], "weight": 30 },
+      { "answer": "weight loss", "aliases": ["reduced body weight", "improved insulin sensitivity"], "weight": 25 },
+      { "answer": "gastroparesis", "aliases": ["delayed gastric emptying", "diabetic gastroparesis"], "weight": 45 },
+      { "answer": "adrenal insufficiency", "aliases": ["addison disease", "addison's disease", "cortisol deficiency"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "endo-007",
+    "prompt_text": "Name a chronic complication of diabetes mellitus.",
+    "topic": "endocrinology",
+    "subtopic": "diabetes",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept microvascular and macrovascular complications. Hypoglycemia is an acute treatment complication, not a chronic complication: accept only as novel with low weight.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "retinopathy", "aliases": ["diabetic retinopathy", "background retinopathy", "proliferative retinopathy", "vision loss"], "weight": 12 },
+      { "answer": "nephropathy", "aliases": ["diabetic nephropathy", "diabetic kidney disease", "proteinuria", "microalbuminuria", "renal failure"], "weight": 12 },
+      { "answer": "peripheral neuropathy", "aliases": ["diabetic neuropathy", "sensory neuropathy", "numb feet", "glove and stocking neuropathy"], "weight": 12 },
+      { "answer": "coronary artery disease", "aliases": ["myocardial infarction", "ischemic heart disease", "cad", "mi", "heart attack"], "weight": 15 },
+      { "answer": "stroke", "aliases": ["cerebrovascular disease", "cva", "tia"], "weight": 15 },
+      { "answer": "peripheral arterial disease", "aliases": ["pad", "peripheral vascular disease", "claudication", "critical limb ischemia"], "weight": 20 },
+      { "answer": "diabetic foot ulceration", "aliases": ["foot ulcers", "diabetic foot", "charcot foot", "gangrene"], "weight": 15 },
+      { "answer": "gastroparesis", "aliases": ["autonomic neuropathy", "delayed gastric emptying", "diabetic autonomic neuropathy"], "weight": 35 },
+      { "answer": "erectile dysfunction", "aliases": ["impotence", "sexual dysfunction"], "weight": 30 },
+      { "answer": "increased infection risk", "aliases": ["recurrent infections", "candidiasis", "poor wound healing"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "endo-008",
+    "prompt_text": "Name a feature of Addison's disease.",
+    "topic": "endocrinology",
+    "subtopic": "adrenal",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept features of primary adrenal insufficiency (cortisol and aldosterone deficiency). Hyperpigmentation distinguishes primary from secondary. Hyperkalemia and hypotension fit; hypernatremia and hypertension are the opposite: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hyperpigmentation", "aliases": ["skin pigmentation", "palmar crease pigmentation", "buccal pigmentation", "dark skin creases"], "weight": 20 },
+      { "answer": "postural hypotension", "aliases": ["hypotension", "low blood pressure", "orthostatic hypotension", "dizziness on standing"], "weight": 15 },
+      { "answer": "fatigue", "aliases": ["tiredness", "weakness", "lethargy", "exhaustion"], "weight": 10 },
+      { "answer": "weight loss", "aliases": ["losing weight", "anorexia", "reduced appetite"], "weight": 12 },
+      { "answer": "salt craving", "aliases": ["craving salty food", "salt appetite"], "weight": 40 },
+      { "answer": "hyponatremia", "aliases": ["low sodium", "hyponatraemia"], "weight": 20 },
+      { "answer": "hyperkalemia", "aliases": ["high potassium", "hyperkalaemia"], "weight": 20 },
+      { "answer": "hypoglycemia", "aliases": ["low blood glucose", "hypoglycaemia"], "weight": 30 },
+      { "answer": "abdominal pain", "aliases": ["nausea", "vomiting", "gi symptoms", "abdominal discomfort"], "weight": 25 },
+      { "answer": "vitiligo", "aliases": ["autoimmune association", "other autoimmune disease", "depigmented patches"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "endo-009",
+    "prompt_text": "Name a cause of goiter.",
+    "topic": "endocrinology",
+    "subtopic": "thyroid",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causes of thyroid enlargement (iodine deficiency, autoimmune, nodular, inflammatory, drug-induced, physiological). A parathyroid adenoma does not cause goiter: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "iodine deficiency", "aliases": ["low iodine", "endemic goiter", "dietary iodine deficiency"], "weight": 15 },
+      { "answer": "graves disease", "aliases": ["graves", "graves' disease", "diffuse toxic goiter", "hyperthyroidism"], "weight": 20 },
+      { "answer": "hashimoto thyroiditis", "aliases": ["hashimoto", "hashimoto's thyroiditis", "chronic lymphocytic thyroiditis", "autoimmune thyroiditis"], "weight": 20 },
+      { "answer": "multinodular goiter", "aliases": ["multinodular goitre", "nodular goiter", "toxic multinodular goiter"], "weight": 15 },
+      { "answer": "thyroid nodule or cancer", "aliases": ["thyroid adenoma", "thyroid carcinoma", "thyroid malignancy", "solitary nodule"], "weight": 30 },
+      { "answer": "pregnancy", "aliases": ["physiological goiter", "hcg stimulation", "gestational"], "weight": 35 },
+      { "answer": "lithium", "aliases": ["lithium therapy", "lithium carbonate"], "weight": 40 },
+      { "answer": "amiodarone", "aliases": ["amiodarone induced thyroid dysfunction", "cordarone"], "weight": 35 },
+      { "answer": "subacute thyroiditis", "aliases": ["de quervain thyroiditis", "viral thyroiditis", "granulomatous thyroiditis"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "endo-010",
+    "prompt_text": "Name a diagnostic criterion for diabetes mellitus.",
+    "topic": "endocrinology",
+    "subtopic": "diabetes",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept WHO/ADA diagnostic thresholds: fasting glucose >=7.0 mmol/L, random glucose >=11.1 mmol/L with symptoms, HbA1c >=48 mmol/mol (6.5%), or 2-hour OGTT glucose >=11.1 mmol/L. A single asymptomatic random glucose is insufficient; accept only as novel with low weight. HbA1c 42-47 is prediabetes: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "fasting glucose 7.0 or higher", "aliases": ["fasting plasma glucose >= 7", "fpg >= 7.0 mmol/l", "fasting glucose >= 126 mg/dl", "raised fasting glucose"], "weight": 15 },
+      { "answer": "random glucose 11.1 or higher with symptoms", "aliases": ["random glucose >= 11.1", "random plasma glucose >= 200 mg/dl with symptoms", "symptomatic hyperglycemia"], "weight": 20 },
+      { "answer": "hba1c 48 or higher", "aliases": ["hba1c >= 6.5%", "hba1c >= 48 mmol/mol", "glycated hemoglobin 6.5", "raised hba1c"], "weight": 15 },
+      { "answer": "2 hour ogtt glucose 11.1 or higher", "aliases": ["ogtt >= 11.1", "oral glucose tolerance test 2 hour >= 200 mg/dl", "2 hour glucose >= 11.1"], "weight": 25 }
+    ]
+  }
+]

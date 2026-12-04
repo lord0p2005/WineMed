@@ -1,0 +1,213 @@
+[
+  {
+    "id": "pharma-001",
+    "prompt_text": "Name a drug that can cause drug-induced lupus.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept established causes of drug-induced lupus (hydralazine, procainamide, isoniazid, minocycline, quinidine, methyldopa, chlorpromazine, anti-TNF agents, penicillamine). Reject drugs with no established association.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hydralazine", "aliases": ["apresoline"], "weight": 25 },
+      { "answer": "procainamide", "aliases": ["pronestyl"], "weight": 30 },
+      { "answer": "isoniazid", "aliases": ["inh", "isoniazid therapy"], "weight": 35 },
+      { "answer": "minocycline", "aliases": ["minocin"], "weight": 45 },
+      { "answer": "quinidine", "aliases": [], "weight": 50 },
+      { "answer": "methyldopa", "aliases": ["aldomet"], "weight": 45 },
+      { "answer": "chlorpromazine", "aliases": ["largactil", "thorazine"], "weight": 50 },
+      { "answer": "anti tnf therapy", "aliases": ["infliximab", "etanercept", "adalimumab", "tnf inhibitor"], "weight": 40 },
+      { "answer": "penicillamine", "aliases": ["d penicillamine"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "pharma-002",
+    "prompt_text": "Name a drug class that causes ototoxicity.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept recognized ototoxic drugs/classes (aminoglycosides, loop diuretics, platinum chemotherapy, vancomycin, macrolides, salicylates, quinine). Reject non-ototoxic antibiotics such as penicillins.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "aminoglycoside", "aliases": ["gentamicin", "amikacin", "tobramycin", "streptomycin", "aminoglycosides"], "weight": 15 },
+      { "answer": "loop diuretic", "aliases": ["furosemide", "frusemide", "bumetanide", "ethacrynic acid", "loop diuretics"], "weight": 20 },
+      { "answer": "cisplatin", "aliases": ["platinum chemotherapy", "carboplatin"], "weight": 30 },
+      { "answer": "vancomycin", "aliases": ["vancocin"], "weight": 35 },
+      { "answer": "macrolide", "aliases": ["erythromycin", "azithromycin", "clarithromycin", "macrolides"], "weight": 40 },
+      { "answer": "salicylate", "aliases": ["aspirin", "high dose aspirin", "salicylates"], "weight": 25 },
+      { "answer": "quinine", "aliases": ["quinidine ototoxicity", "chloroquine"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "pharma-003",
+    "prompt_text": "Name a drug that potentiates warfarin and raises the INR.",
+    "topic": "pharmacology",
+    "subtopic": "interactions",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept drugs that increase warfarin effect/INR (CYP inhibition or protein binding displacement): amiodarone, metronidazole, azole antifungals, macrolides, ciprofloxacin, co-trimoxazole, omeprazole, valproate. Also accept binge alcohol and cranberry juice. Drugs that LOWER INR (rifampicin, carbamazepine, St John's wort) are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "amiodarone", "aliases": ["cordarone"], "weight": 20 },
+      { "answer": "metronidazole", "aliases": ["flagyl"], "weight": 25 },
+      { "answer": "fluconazole", "aliases": ["azole antifungal", "miconazole", "ketoconazole", "diflucan"], "weight": 30 },
+      { "answer": "macrolide antibiotic", "aliases": ["clarithromycin", "erythromycin", "macrolides"], "weight": 25 },
+      { "answer": "ciprofloxacin", "aliases": ["fluoroquinolone", "cipro"], "weight": 30 },
+      { "answer": "co trimoxazole", "aliases": ["trimethoprim sulfamethoxazole", "bactrim", "septra", "tmp smx"], "weight": 30 },
+      { "answer": "omeprazole", "aliases": ["proton pump inhibitor", "ppi"], "weight": 35 },
+      { "answer": "binge alcohol", "aliases": ["acute alcohol intake", "alcohol binge"], "weight": 35 },
+      { "answer": "cranberry juice", "aliases": ["cranberry"], "weight": 45 },
+      { "answer": "valproate", "aliases": ["sodium valproate", "valproic acid"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "pharma-004",
+    "prompt_text": "Name a side effect of long-term systemic corticosteroids.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept recognized corticosteroid adverse effects. Hypokalemia can occur but is less classic than the listed effects; accept as novel with low weight. 'Weight loss' is the opposite direction: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hyperglycemia", "aliases": ["steroid diabetes", "raised blood glucose", "hyperglycaemia"], "weight": 12 },
+      { "answer": "osteoporosis", "aliases": ["bone loss", "fragility fractures", "osteoporotic fracture"], "weight": 18 },
+      { "answer": "hypertension", "aliases": ["high blood pressure", "raised bp"], "weight": 15 },
+      { "answer": "weight gain", "aliases": ["increased appetite", "obesity", "central weight gain"], "weight": 12 },
+      { "answer": "mood disturbance", "aliases": ["steroid psychosis", "insomnia", "irritability", "depression", "euphoria"], "weight": 25 },
+      { "answer": "peptic ulceration", "aliases": ["gastric ulcer", "gi bleeding", "dyspepsia"], "weight": 25 },
+      { "answer": "immunosuppression", "aliases": ["increased infection risk", "opportunistic infection", "reactivation of tb"], "weight": 15 },
+      { "answer": "cataracts", "aliases": ["posterior subcapsular cataract", "glaucoma", "raised intraocular pressure"], "weight": 35 },
+      { "answer": "adrenal suppression", "aliases": ["hpa axis suppression", "adrenal insufficiency on withdrawal", "cushingoid withdrawal"], "weight": 20 },
+      { "answer": "cushingoid features", "aliases": ["moon face", "buffalo hump", "central obesity", "cushingoid appearance"], "weight": 15 },
+      { "answer": "proximal myopathy", "aliases": ["steroid myopathy", "proximal muscle weakness"], "weight": 40 },
+      { "answer": "skin thinning", "aliases": ["easy bruising", "striae", "poor wound healing", "purpura"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "pharma-005",
+    "prompt_text": "Name a drug that causes gynecomastia.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept established causes of drug-induced gynecomastia. Reject drugs with no association (e.g. penicillin).",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "spironolactone", "aliases": ["aldactone"], "weight": 15 },
+      { "answer": "digoxin", "aliases": ["digitalis", "lanoxin"], "weight": 30 },
+      { "answer": "cimetidine", "aliases": ["tagamet", "h2 blocker"], "weight": 35 },
+      { "answer": "ketoconazole", "aliases": ["nizoral"], "weight": 40 },
+      { "answer": "finasteride", "aliases": ["propecia", "5 alpha reductase inhibitor", "dutasteride"], "weight": 35 },
+      { "answer": "antipsychotic", "aliases": ["risperidone", "haloperidol", "hyperprolactinemia from antipsychotics"], "weight": 30 },
+      { "answer": "estrogen therapy", "aliases": ["oestrogen", "estrogens", "anabolic steroid abuse", "androgen deprivation"], "weight": 25 },
+      { "answer": "cannabis", "aliases": ["marijuana", "thc"], "weight": 45 },
+      { "answer": "methyldopa", "aliases": ["aldomet"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "pharma-006",
+    "prompt_text": "Name an antibiotic class that inhibits bacterial cell wall synthesis.",
+    "topic": "pharmacology",
+    "subtopic": "antibiotics",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept beta-lactams (penicillins, cephalosporins, carbapenems, monobactams), glycopeptides and fosfomycin. Protein synthesis inhibitors (macrolides, tetracyclines, aminoglycosides) and DNA synthesis inhibitors (quinolones) are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "penicillin", "aliases": ["penicillins", "amoxicillin", "flucloxacillin", "piperacillin", "benzylpenicillin"], "weight": 10 },
+      { "answer": "cephalosporin", "aliases": ["cephalosporins", "ceftriaxone", "cefuroxime", "ceftazidime", "cephalexin"], "weight": 12 },
+      { "answer": "glycopeptide", "aliases": ["vancomycin", "teicoplanin", "glycopeptides"], "weight": 20 },
+      { "answer": "carbapenem", "aliases": ["meropenem", "imipenem", "ertapenem", "carbapenems"], "weight": 25 },
+      { "answer": "monobactam", "aliases": ["aztreonam", "monobactams"], "weight": 40 },
+      { "answer": "fosfomycin", "aliases": ["monurol"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "pharma-007",
+    "prompt_text": "Name a serotonergic drug that can precipitate serotonin syndrome.",
+    "topic": "pharmacology",
+    "subtopic": "interactions",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept serotonergic agents, especially in combination (SSRIs, SNRIs, MAOIs, TCAs, tramadol, linezolid, triptans, MDMA, dextromethorphan, lithium, St John's wort, fentanyl, pethidine). Non-serotonergic drugs such as penicillin are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ssri", "aliases": ["selective serotonin reuptake inhibitor", "fluoxetine", "sertraline", "citalopram", "paroxetine"], "weight": 12 },
+      { "answer": "snri", "aliases": ["venlafaxine", "duloxetine", "serotonin noradrenaline reuptake inhibitor"], "weight": 18 },
+      { "answer": "maoi", "aliases": ["monoamine oxidase inhibitor", "phenelzine", "tranylcypromine", "moclobemide", "selegiline"], "weight": 20 },
+      { "answer": "tricyclic antidepressant", "aliases": ["tca", "amitriptyline", "imipramine", "clomipramine"], "weight": 25 },
+      { "answer": "tramadol", "aliases": ["ultram"], "weight": 30 },
+      { "answer": "linezolid", "aliases": ["zyvox", "oxazolidinone"], "weight": 40 },
+      { "answer": "triptan", "aliases": ["sumatriptan", "rizatriptan", "triptans"], "weight": 35 },
+      { "answer": "mdma", "aliases": ["ecstasy", "3 4 methylenedioxymethamphetamine"], "weight": 40 },
+      { "answer": "dextromethorphan", "aliases": ["dxm", "cough suppressant"], "weight": 45 },
+      { "answer": "lithium", "aliases": ["lithium carbonate"], "weight": 35 },
+      { "answer": "st johns wort", "aliases": ["hypericum perforatum", "st john's wort"], "weight": 45 },
+      { "answer": "pethidine", "aliases": ["meperidine", "fentanyl"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "pharma-008",
+    "prompt_text": "Name a medication that causes photosensitivity.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept recognized photosensitizing drugs. Reject drugs without a photosensitivity association.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tetracycline", "aliases": ["doxycycline", "tetracyclines", "minocycline", "demeclocycline"], "weight": 15 },
+      { "answer": "thiazide diuretic", "aliases": ["hydrochlorothiazide", "bendroflumethiazide", "thiazides", "indapamide"], "weight": 25 },
+      { "answer": "amiodarone", "aliases": ["cordarone"], "weight": 20 },
+      { "answer": "nsaid", "aliases": ["nsaids", "piroxicam", "naproxen", "ketoprofen"], "weight": 30 },
+      { "answer": "sulfonamide", "aliases": ["sulfamethoxazole", "co trimoxazole", "sulfonamides", "sulfa drug"], "weight": 30 },
+      { "answer": "voriconazole", "aliases": ["vfend", "azole antifungal"], "weight": 45 },
+      { "answer": "chlorpromazine", "aliases": ["phenothiazine", "largactil"], "weight": 40 },
+      { "answer": "retinoid", "aliases": ["isotretinoin", "acitretin", "retinoids", "vitamin a derivative"], "weight": 35 },
+      { "answer": "fluoroquinolone", "aliases": ["ciprofloxacin", "lomefloxacin", "quinolone"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "pharma-009",
+    "prompt_text": "Name a nephrotoxic drug.",
+    "topic": "pharmacology",
+    "subtopic": "adverse effects",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept recognized nephrotoxins. ACE inhibitors/ARBs are acceptable in the context of bilateral renal artery stenosis or volume depletion; accept as novel otherwise. Reject clearly non-nephrotoxic drugs.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "nsaid", "aliases": ["nsaids", "ibuprofen", "diclofenac", "naproxen"], "weight": 12 },
+      { "answer": "aminoglycoside", "aliases": ["gentamicin", "amikacin", "tobramycin", "aminoglycosides"], "weight": 18 },
+      { "answer": "cisplatin", "aliases": ["platinum chemotherapy", "carboplatin"], "weight": 30 },
+      { "answer": "amphotericin b", "aliases": ["amphotericin", "liposomal amphotericin"], "weight": 35 },
+      { "answer": "calcineurin inhibitor", "aliases": ["ciclosporin", "cyclosporine", "tacrolimus", "calcineurin inhibitors"], "weight": 30 },
+      { "answer": "iodinated contrast", "aliases": ["contrast media", "contrast induced nephropathy", "ct contrast"], "weight": 20 },
+      { "answer": "vancomycin", "aliases": ["vancocin"], "weight": 30 },
+      { "answer": "lithium", "aliases": ["lithium carbonate", "chronic lithium"], "weight": 40 },
+      { "answer": "tenofovir", "aliases": ["tenofovir disoproxil", "adefovir", "cidofovir"], "weight": 45 },
+      { "answer": "high dose methotrexate", "aliases": ["methotrexate", "mtx"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "pharma-010",
+    "prompt_text": "Name a first-line drug class for neuropathic pain.",
+    "topic": "pharmacology",
+    "subtopic": "pain",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept NICE first-line neuropathic pain agents: amitriptyline (TCA), duloxetine (SNRI), gabapentin, pregabalin. Carbamazepine is first-line specifically for trigeminal neuralgia: accept. Opioids and NSAIDs are not first-line neuropathic agents: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tricyclic antidepressant", "aliases": ["tca", "amitriptyline", "nortriptyline", "imipramine"], "weight": 15 },
+      { "answer": "gabapentin", "aliases": ["neurontin"], "weight": 18 },
+      { "answer": "pregabalin", "aliases": ["lyrica"], "weight": 18 },
+      { "answer": "snri", "aliases": ["duloxetine", "venlafaxine", "serotonin noradrenaline reuptake inhibitor"], "weight": 25 },
+      { "answer": "carbamazepine", "aliases": ["tegretol", "for trigeminal neuralgia"], "weight": 30 },
+      { "answer": "topical lidocaine", "aliases": ["lidocaine patch", "lignocaine patch"], "weight": 40 },
+      { "answer": "topical capsaicin", "aliases": ["capsaicin cream", "capsaicin patch"], "weight": 45 }
+    ]
+  }
+]

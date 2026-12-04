@@ -84,5 +84,6 @@ export interface DailyResponse {
   date: string;
   mode: "demo" | "live";
   judgeEnabled: boolean;
+  bank: { questions: number; topics: number };
   questions: PublicQuestion[];
 }

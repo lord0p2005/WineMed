@@ -146,7 +146,7 @@ export function Game() {
           </p>
         </header>
 
-        <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} />
+        <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} bank={daily.bank} />
 
         <div className="grid grid-cols-3 gap-3">
           <Stat label="Streak" value={`🔥 ${player.streak}`} />
@@ -236,7 +236,7 @@ export function Game() {
         }}
       />
 
-      <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} />
+      <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} bank={daily.bank} />
     </div>
   );
 }
@@ -250,11 +250,11 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function DemoBanner({ mode, judgeEnabled }: { mode: "demo" | "live"; judgeEnabled: boolean }) {
+function DemoBanner({ mode, judgeEnabled, bank }: { mode: "demo" | "live"; judgeEnabled: boolean; bank: { questions: number; topics: number } }) {
   if (mode === "live") return null;
   return (
     <p className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-center text-xs font-semibold text-ink-soft">
-      Private demo · 50 cardiology drafts pending human review · AI judge {judgeEnabled ? "on" : "offline"}
+      Private demo · {bank.questions} draft questions across {bank.topics} topics pending human review · AI judge {judgeEnabled ? "on" : "offline"}
     </p>
   );
 }
