@@ -1,0 +1,972 @@
+[
+  {
+    "id": "cardio-001",
+    "prompt_text": "Name a cause of atrial fibrillation.",
+    "topic": "cardiology",
+    "subtopic": "arrhythmia",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept established causes and risk factors of AF (hemodynamic, endocrine, toxic, structural, post-operative). 'Stress' or 'anxiety' alone is too vague. Smoking is only a weak indirect risk factor: accept as novel with low weight.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypertension", "aliases": ["high blood pressure", "htn", "raised blood pressure"], "weight": 12 },
+      { "answer": "ischemic heart disease", "aliases": ["coronary artery disease", "cad", "ihd", "coronary heart disease"], "weight": 12 },
+      { "answer": "hyperthyroidism", "aliases": ["thyrotoxicosis", "overactive thyroid", "graves disease", "graves"], "weight": 30 },
+      { "answer": "alcohol", "aliases": ["binge drinking", "alcohol excess", "alcohol misuse", "holiday heart", "holiday heart syndrome"], "weight": 20 },
+      { "answer": "mitral valve disease", "aliases": ["mitral stenosis", "mitral regurgitation", "rheumatic heart disease", "rheumatic fever"], "weight": 25 },
+      { "answer": "heart failure", "aliases": ["cardiac failure", "congestive heart failure", "chf", "lv failure"], "weight": 15 },
+      { "answer": "pulmonary embolism", "aliases": ["pe", "lung clot"], "weight": 40 },
+      { "answer": "sepsis", "aliases": ["septicemia", "severe infection", "septic shock"], "weight": 28 },
+      { "answer": "pneumonia", "aliases": ["chest infection", "lower respiratory tract infection"], "weight": 30 },
+      { "answer": "obesity", "aliases": ["obese", "high bmi", "morbid obesity"], "weight": 18 },
+      { "answer": "obstructive sleep apnea", "aliases": ["osa", "sleep apnea", "sleep apnoea"], "weight": 35 },
+      { "answer": "myocarditis", "aliases": ["viral myocarditis"], "weight": 45 },
+      { "answer": "pericarditis", "aliases": ["acute pericarditis"], "weight": 40 },
+      { "answer": "cardiac surgery", "aliases": ["post cardiac surgery", "post operative", "cabg", "post cabg", "heart surgery"], "weight": 45 },
+      { "answer": "advanced age", "aliases": ["old age", "aging", "ageing", "elderly"], "weight": 15 }
+    ]
+  },
+  {
+    "id": "cardio-002",
+    "prompt_text": "Name a cause of sinus bradycardia.",
+    "topic": "cardiology",
+    "subtopic": "arrhythmia",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept physiological causes, drugs that slow the sinus node, and pathological causes. AV block / heart block is a different mechanism from SINUS bradycardia: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "athletic training", "aliases": ["athlete", "athletic conditioning", "fitness", "trained athlete", "exercise training", "athletic heart"], "weight": 10 },
+      { "answer": "beta blocker", "aliases": ["beta blockers", "bisoprolol", "metoprolol", "atenolol", "propranolol", "carvedilol", "bb"], "weight": 12 },
+      { "answer": "hypothyroidism", "aliases": ["underactive thyroid", "low thyroid", "myxedema", "myxoedema"], "weight": 30 },
+      { "answer": "inferior myocardial infarction", "aliases": ["inferior mi", "inferior stemi", "inferior heart attack", "inferior wall mi"], "weight": 35 },
+      { "answer": "sick sinus syndrome", "aliases": ["sinus node dysfunction", "sinus node disease", "tachy brady syndrome"], "weight": 40 },
+      { "answer": "hypothermia", "aliases": ["cold exposure", "low body temperature", "accidental hypothermia"], "weight": 45 },
+      { "answer": "increased vagal tone", "aliases": ["vagal tone", "vasovagal", "high vagal tone", "vagal stimulation", "vagotonia"], "weight": 25 },
+      { "answer": "calcium channel blocker", "aliases": ["verapamil", "diltiazem", "rate limiting calcium channel blocker", "ccb"], "weight": 25 },
+      { "answer": "digoxin", "aliases": ["digoxin toxicity", "digitalis", "digoxin excess"], "weight": 30 },
+      { "answer": "raised intracranial pressure", "aliases": ["increased icp", "intracranial hypertension", "cushing reflex", "head injury"], "weight": 55 },
+      { "answer": "sleep", "aliases": ["sleeping", "normal sleep", "during sleep"], "weight": 20 },
+      { "answer": "anorexia nervosa", "aliases": ["anorexia", "starvation", "severe malnutrition"], "weight": 50 }
+    ]
+  },
+  {
+    "id": "cardio-003",
+    "prompt_text": "Name a symptom of left-sided heart failure.",
+    "topic": "cardiology",
+    "subtopic": "heart failure",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept symptoms and signs of pulmonary congestion. Isolated peripheral edema or raised JVP alone suggests right-sided failure: incorrect for this prompt.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "dyspnea", "aliases": ["shortness of breath", "breathlessness", "sob", "dyspnoea", "breathless"], "weight": 8 },
+      { "answer": "orthopnea", "aliases": ["orthopnoea", "breathless lying flat", "breathlessness when lying flat"], "weight": 15 },
+      { "answer": "paroxysmal nocturnal dyspnea", "aliases": ["pnd", "nocturnal dyspnea", "waking breathless", "paroxysmal nocturnal dyspnoea"], "weight": 30 },
+      { "answer": "fatigue", "aliases": ["tiredness", "exhaustion", "lethargy", "weakness"], "weight": 10 },
+      { "answer": "pulmonary edema", "aliases": ["pulmonary oedema", "lung fluid", "fluid in the lungs", "lung congestion"], "weight": 18 },
+      { "answer": "pink frothy sputum", "aliases": ["frothy sputum", "blood tinged frothy sputum", "pink sputum"], "weight": 45 },
+      { "answer": "nocturnal cough", "aliases": ["night cough", "cough at night", "night time cough"], "weight": 35 },
+      { "answer": "wheeze", "aliases": ["cardiac asthma", "wheezing"], "weight": 40 },
+      { "answer": "exertional dyspnea", "aliases": ["reduced exercise tolerance", "poor exercise tolerance", "breathless on exertion", "exercise intolerance", "dyspnoea on exertion"], "weight": 12 }
+    ]
+  },
+  {
+    "id": "cardio-004",
+    "prompt_text": "Name a sign of right-sided heart failure.",
+    "topic": "cardiology",
+    "subtopic": "heart failure",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept signs of systemic venous congestion. Basal crackles or pulmonary edema are left-sided signs: incorrect for this prompt.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "peripheral edema", "aliases": ["leg swelling", "ankle edema", "ankle swelling", "pitting edema", "pedal edema", "peripheral oedema", "ankle oedema"], "weight": 10 },
+      { "answer": "raised jugular venous pressure", "aliases": ["raised jvp", "elevated jvp", "distended neck veins", "jugular venous distension", "jvd", "elevated jugular venous pressure"], "weight": 18 },
+      { "answer": "hepatomegaly", "aliases": ["enlarged liver", "liver enlargement", "tender liver", "congested liver"], "weight": 25 },
+      { "answer": "ascites", "aliases": ["abdominal fluid", "fluid in the abdomen", "abdominal distension from fluid"], "weight": 30 },
+      { "answer": "hepatojugular reflux", "aliases": ["abdominojugular reflux", "positive hepatojugular reflux", "hepatojugular reflux sign"], "weight": 45 },
+      { "answer": "sacral edema", "aliases": ["sacral oedema", "sacral swelling", "sacral pitting edema"], "weight": 40 },
+      { "answer": "pleural effusion", "aliases": ["pleural effusions", "fluid around the lungs"], "weight": 30 },
+      { "answer": "weight gain", "aliases": ["rapid weight gain", "fluid weight gain", "fluid retention"], "weight": 15 }
+    ]
+  },
+  {
+    "id": "cardio-005",
+    "prompt_text": "Name a cause of heart failure with reduced ejection fraction.",
+    "topic": "cardiology",
+    "subtopic": "heart failure",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept causes of systolic dysfunction (ischemic, toxic, infiltrative, inflammatory, tachycardia-mediated, peripartum). Pure diastolic diseases as the sole answer are weak; accept only if framed as progression to systolic failure.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ischemic heart disease", "aliases": ["coronary artery disease", "cad", "ihd", "myocardial infarction", "mi", "heart attack", "coronary heart disease"], "weight": 8 },
+      { "answer": "hypertension", "aliases": ["high blood pressure", "htn", "long standing hypertension"], "weight": 15 },
+      { "answer": "dilated cardiomyopathy", "aliases": ["dcm", "idiopathic dilated cardiomyopathy"], "weight": 25 },
+      { "answer": "alcohol", "aliases": ["alcoholic cardiomyopathy", "alcohol excess", "chronic alcohol", "alcoholism"], "weight": 30 },
+      { "answer": "myocarditis", "aliases": ["viral myocarditis", "post viral myocarditis"], "weight": 35 },
+      { "answer": "valvular heart disease", "aliases": ["aortic stenosis", "mitral regurgitation", "aortic regurgitation", "valve disease"], "weight": 20 },
+      { "answer": "cardiotoxic chemotherapy", "aliases": ["doxorubicin", "adriamycin", "anthracycline", "daunorubicin", "trastuzumab", "herceptin"], "weight": 45 },
+      { "answer": "hemochromatosis", "aliases": ["iron overload", "haemochromatosis", "cardiac hemochromatosis"], "weight": 55 },
+      { "answer": "peripartum cardiomyopathy", "aliases": ["pregnancy", "postpartum cardiomyopathy", "peripartum", "pregnancy related cardiomyopathy"], "weight": 50 },
+      { "answer": "tachycardia induced cardiomyopathy", "aliases": ["tachycardia mediated", "chronic tachycardia", "persistent fast af", "tachyarrhythmia", "tachycardiomyopathy"], "weight": 50 },
+      { "answer": "chagas disease", "aliases": ["chagas", "trypanosoma cruzi", "chagas cardiomyopathy"], "weight": 60 },
+      { "answer": "thiamine deficiency", "aliases": ["wet beriberi", "vitamin b1 deficiency", "beriberi"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "cardio-006",
+    "prompt_text": "Name an ECG finding in atrial fibrillation.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the classic AF ECG features. 'Regular rhythm' or 'sawtooth flutter waves' (atrial flutter) are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "absent p waves", "aliases": ["no p waves", "loss of p waves", "p waves absent", "absent p wave"], "weight": 12 },
+      { "answer": "irregularly irregular rhythm", "aliases": ["irregularly irregular rr intervals", "irregularly irregular qrs", "variable rr intervals", "irregular rr intervals", "irregularly irregular ventricular rate"], "weight": 10 },
+      { "answer": "fibrillatory waves", "aliases": ["f waves", "fibrillatory baseline", "chaotic baseline", "undulating baseline", "fine baseline oscillations"], "weight": 30 },
+      { "answer": "narrow qrs complexes", "aliases": ["narrow qrs", "narrow complex", "usually narrow qrs", "normal qrs duration"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-007",
+    "prompt_text": "Name a cause of ST elevation on an ECG.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept infarct and non-infarct causes of ST elevation. 'Ischemia' or 'angina' alone is too vague (typical angina shows ST depression): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "stemi", "aliases": ["st elevation myocardial infarction", "acute myocardial infarction", "acute mi", "heart attack", "acute coronary occlusion", "stemi mi"], "weight": 8 },
+      { "answer": "pericarditis", "aliases": ["acute pericarditis", "myopericarditis"], "weight": 20 },
+      { "answer": "coronary vasospasm", "aliases": ["prinzmetal angina", "variant angina", "vasospastic angina", "prinzmetal"], "weight": 40 },
+      { "answer": "left ventricular aneurysm", "aliases": ["lv aneurysm", "ventricular aneurysm", "post mi aneurysm"], "weight": 45 },
+      { "answer": "brugada syndrome", "aliases": ["brugada", "brugada pattern"], "weight": 55 },
+      { "answer": "early repolarization", "aliases": ["benign early repolarization", "early repolarisation", "j point elevation", "normal variant early repolarization"], "weight": 30 },
+      { "answer": "takotsubo cardiomyopathy", "aliases": ["takotsubo", "stress cardiomyopathy", "broken heart syndrome", "apical ballooning"], "weight": 45 },
+      { "answer": "hyperkalemia", "aliases": ["hyperkalaemia", "high potassium", "severe hyperkalemia"], "weight": 50 },
+      { "answer": "left ventricular hypertrophy", "aliases": ["lvh", "lv hypertrophy"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-008",
+    "prompt_text": "Name a cause of a prolonged QT interval.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept electrolyte disturbances (low K, Mg, Ca), QT-prolonging drugs and congenital long QT syndromes. Hypercalcemia shortens QT: incorrect. 'Tachycardia' incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypokalemia", "aliases": ["low potassium", "hypokalaemia", "low k"], "weight": 20 },
+      { "answer": "hypomagnesemia", "aliases": ["low magnesium", "hypomagnesaemia", "low mg"], "weight": 30 },
+      { "answer": "hypocalcemia", "aliases": ["low calcium", "hypocalcaemia", "low ca"], "weight": 35 },
+      { "answer": "amiodarone", "aliases": ["cordarone", "amiodarone therapy"], "weight": 25 },
+      { "answer": "sotalol", "aliases": ["betapace", "sotalol therapy"], "weight": 30 },
+      { "answer": "macrolide antibiotic", "aliases": ["erythromycin", "clarithromycin", "azithromycin", "macrolides", "macrolide"], "weight": 30 },
+      { "answer": "haloperidol", "aliases": ["haldol", "antipsychotic", "typical antipsychotic"], "weight": 35 },
+      { "answer": "congenital long qt syndrome", "aliases": ["long qt syndrome", "romano ward syndrome", "jervell and lange nielsen", "congenital lqts", "lqts", "inherited long qt"], "weight": 40 },
+      { "answer": "tricyclic antidepressant", "aliases": ["tca", "amitriptyline", "imipramine", "dosulepin", "tricyclics"], "weight": 35 },
+      { "answer": "methadone", "aliases": ["high dose methadone", "methadone maintenance"], "weight": 45 },
+      { "answer": "ondansetron", "aliases": ["zofran", "ondansetron iv"], "weight": 35 },
+      { "answer": "class ia antiarrhythmic", "aliases": ["quinidine", "procainamide", "disopyramide", "class ia"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-009",
+    "prompt_text": "Name a first-line drug class for rate control in atrial fibrillation.",
+    "topic": "cardiology",
+    "subtopic": "management",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Rate control only: beta blockers, rate-limiting calcium channel blockers (diltiazem/verapamil), digoxin (especially in heart failure or sedentary patients). Amiodarone is primarily rhythm control: incorrect as first-line. Anticoagulation is not rate control: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "beta blocker", "aliases": ["beta blockers", "bisoprolol", "metoprolol", "atenolol", "carvedilol", "bb"], "weight": 10 },
+      { "answer": "calcium channel blocker", "aliases": ["ccb", "diltiazem", "verapamil", "rate limiting ccb", "non dihydropyridine calcium channel blocker"], "weight": 15 },
+      { "answer": "digoxin", "aliases": ["digitalis", "lanoxin", "digoxin for sedentary patients"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-010",
+    "prompt_text": "Name a component of the CHA2DS2-VASc score.",
+    "topic": "cardiology",
+    "subtopic": "stroke prevention",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept any single component: Congestive heart failure, Hypertension, Age >=75 (2 points), Diabetes, prior Stroke/TIA/thromboembolism (2 points), Vascular disease, Age 65-74, Sex category (female). 'Age' without a band is too vague. Smoking and obesity are NOT components: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "heart failure", "aliases": ["congestive heart failure", "chf", "lv dysfunction", "congestive cardiac failure", "cardiac failure"], "weight": 15 },
+      { "answer": "hypertension", "aliases": ["high blood pressure", "htn", "treated hypertension"], "weight": 12 },
+      { "answer": "age 75 or older", "aliases": ["age over 75", "age 75", "75 years or older", "age >= 75"], "weight": 12 },
+      { "answer": "diabetes mellitus", "aliases": ["diabetes", "dm", "t2dm", "type 2 diabetes"], "weight": 15 },
+      { "answer": "prior stroke", "aliases": ["stroke", "tia", "transient ischemic attack", "previous stroke", "thromboembolism", "prior tia"], "weight": 15 },
+      { "answer": "vascular disease", "aliases": ["prior mi", "peripheral arterial disease", "aortic plaque", "pad", "myocardial infarction history"], "weight": 25 },
+      { "answer": "age 65 to 74", "aliases": ["age 65-74", "age over 65", "65 to 74 years"], "weight": 20 },
+      { "answer": "female sex", "aliases": ["female", "woman", "sex category", "female gender"], "weight": 18 }
+    ]
+  },
+  {
+    "id": "cardio-011",
+    "prompt_text": "Name an organism or risk factor for infective endocarditis.",
+    "topic": "cardiology",
+    "subtopic": "endocarditis",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causative organisms and predisposing factors. 'Poor hygiene' alone is too vague: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "staphylococcus aureus", "aliases": ["staph aureus", "s aureus", "staph", "staphylococcus"], "weight": 10 },
+      { "answer": "viridans streptococci", "aliases": ["strep viridans", "viridans group streptococci", "streptococcus viridans", "oral streptococci", "viridans streptococcus"], "weight": 20 },
+      { "answer": "intravenous drug use", "aliases": ["iv drug use", "ivdu", "injecting drug use", "injection drug use", "iv drugs"], "weight": 15 },
+      { "answer": "prosthetic heart valve", "aliases": ["prosthetic valve", "valve replacement", "artificial valve", "mechanical valve"], "weight": 25 },
+      { "answer": "staphylococcus epidermidis", "aliases": ["staph epidermidis", "s epidermidis", "coagulase negative staphylococcus", "cons"], "weight": 30 },
+      { "answer": "enterococcus", "aliases": ["enterococci", "enterococcus faecalis", "e faecalis", "enterococcal"], "weight": 30 },
+      { "answer": "dental procedure", "aliases": ["poor dentition", "dental work", "tooth extraction", "dental infection", "dental caries"], "weight": 25 },
+      { "answer": "hacek organisms", "aliases": ["hacek", "haemophilus", "aggregatibacter", "cardiobacterium", "eikenella", "kingella"], "weight": 55 },
+      { "answer": "candida", "aliases": ["fungal endocarditis", "candida albicans", "fungal infection"], "weight": 55 },
+      { "answer": "rheumatic valve disease", "aliases": ["rheumatic heart disease", "prior rheumatic fever", "damaged valve", "pre existing valve disease"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-012",
+    "prompt_text": "Name a peripheral sign of infective endocarditis.",
+    "topic": "cardiology",
+    "subtopic": "endocarditis",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept peripheral stigmata (embolic/immunologic). A new murmur is a cardiac sign, not peripheral: incorrect for this prompt. Fever is a symptom, not a peripheral sign: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "splinter hemorrhages", "aliases": ["splinter haemorrhages", "nail hemorrhages", "splinters", "subungual hemorrhages"], "weight": 15 },
+      { "answer": "janeway lesions", "aliases": ["janeway", "painless palm lesions", "janeway spots", "janeway lesion"], "weight": 30 },
+      { "answer": "osler nodes", "aliases": ["osler's nodes", "painful finger nodules", "osler", "osler node"], "weight": 30 },
+      { "answer": "roth spots", "aliases": ["retinal hemorrhages with pale center", "roth's spots", "roth spot"], "weight": 35 },
+      { "answer": "clubbing", "aliases": ["finger clubbing", "digital clubbing", "nail clubbing"], "weight": 25 },
+      { "answer": "petechiae", "aliases": ["petechial rash", "petechial hemorrhages", "conjunctival petechiae", "petechial haemorrhages"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "cardio-013",
+    "prompt_text": "Name a cause of acute pericarditis.",
+    "topic": "cardiology",
+    "subtopic": "pericardium",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept infectious, post-infarct, metabolic, autoimmune, neoplastic, post-procedural and idiopathic causes.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "viral infection", "aliases": ["viral", "coxsackie", "coxsackievirus", "echovirus", "adenovirus", "post viral", "virus"], "weight": 10 },
+      { "answer": "idiopathic", "aliases": ["idiopathic pericarditis", "unknown cause", "no identified cause"], "weight": 12 },
+      { "answer": "post myocardial infarction", "aliases": ["dressler syndrome", "dressler's syndrome", "post mi", "post infarct pericarditis", "dresslers"], "weight": 25 },
+      { "answer": "uremia", "aliases": ["uraemia", "renal failure", "ckd", "end stage renal disease", "dialysis", "uremic pericarditis"], "weight": 35 },
+      { "answer": "tuberculosis", "aliases": ["tb", "mycobacterium tuberculosis", "tuberculous pericarditis"], "weight": 40 },
+      { "answer": "autoimmune disease", "aliases": ["sle", "lupus", "rheumatoid arthritis", "systemic lupus erythematosus", "connective tissue disease"], "weight": 35 },
+      { "answer": "cardiac surgery", "aliases": ["post cardiac surgery", "post pericardiotomy", "post operative", "post cabg"], "weight": 30 },
+      { "answer": "malignancy", "aliases": ["cancer", "metastatic disease", "lung cancer", "breast cancer", "lymphoma"], "weight": 40 },
+      { "answer": "bacterial infection", "aliases": ["purulent pericarditis", "bacterial pericarditis", "staph aureus pericarditis"], "weight": 30 },
+      { "answer": "radiation", "aliases": ["radiotherapy", "chest radiation", "mediastinal radiation"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-014",
+    "prompt_text": "Name an ECG feature of acute pericarditis.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept stage-appropriate pericarditis changes: widespread concave/saddle ST elevation, PR depression, reciprocal ST depression in aVR, Spodick sign, later T-wave inversion. Peaked T waves or localized territorial ST elevation suggest other diagnoses: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "widespread saddle shaped st elevation", "aliases": ["diffuse st elevation", "saddle st elevation", "concave st elevation", "global st elevation", "widespread st elevation", "saddle shaped st segments"], "weight": 15 },
+      { "answer": "pr depression", "aliases": ["pr segment depression", "atrial injury pattern", "pr segment changes"], "weight": 20 },
+      { "answer": "st depression in avr", "aliases": ["avr st depression", "reciprocal change in avr", "st depression avr"], "weight": 35 },
+      { "answer": "spodick sign", "aliases": ["spodick's sign", "downsloping tp segment", "spodicks sign"], "weight": 60 },
+      { "answer": "late t wave inversion", "aliases": ["evolving t wave inversion", "t wave inversion later", "stage 3 t inversion"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-015",
+    "prompt_text": "Name a cause of aortic stenosis.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept degenerative calcification, bicuspid aortic valve, rheumatic disease and congenital stenosis. Hypertension is not a direct cause of AS: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "age related calcification", "aliases": ["senile calcification", "degenerative calcification", "calcific aortic stenosis", "aging", "calcification", "degenerative"], "weight": 10 },
+      { "answer": "bicuspid aortic valve", "aliases": ["bicuspid valve", "congenital bicuspid valve", "bav"], "weight": 25 },
+      { "answer": "rheumatic heart disease", "aliases": ["rheumatic fever", "rheumatic", "post rheumatic", "rheumatic valve disease"], "weight": 30 },
+      { "answer": "congenital aortic stenosis", "aliases": ["congenital", "unicuspid valve", "subaortic stenosis", "congenital valve abnormality"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-016",
+    "prompt_text": "Name a symptom of severe aortic stenosis.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the classic triad (exertional angina, exertional syncope, exertional dyspnea/heart failure) and sudden death. Palpitations alone is nonspecific: novel with low weight at most.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "exertional syncope", "aliases": ["syncope on exertion", "fainting on exertion", "exercise syncope", "syncope", "fainting"], "weight": 15 },
+      { "answer": "angina", "aliases": ["chest pain", "exertional angina", "angina pectoris", "exertional chest pain"], "weight": 12 },
+      { "answer": "exertional dyspnea", "aliases": ["breathlessness on exertion", "shortness of breath", "dyspnoea", "dyspnea", "breathless on exertion"], "weight": 12 },
+      { "answer": "heart failure symptoms", "aliases": ["heart failure", "pulmonary edema", "orthopnea", "cardiac failure"], "weight": 18 },
+      { "answer": "sudden cardiac death", "aliases": ["sudden death", "cardiac arrest"], "weight": 35 },
+      { "answer": "dizziness", "aliases": ["presyncope", "lightheadedness", "light headedness"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "cardio-017",
+    "prompt_text": "Name an examination sign of aortic stenosis.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept AS examination findings. A collapsing/water-hammer pulse or early diastolic murmur belongs to aortic regurgitation: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ejection systolic murmur", "aliases": ["crescendo decrescendo murmur", "systolic ejection murmur", "esm", "harsh systolic murmur", "ejection systolic murmur at aortic area"], "weight": 10 },
+      { "answer": "radiation to carotids", "aliases": ["carotid radiation", "radiates to neck", "murmur radiates to carotids", "carotid radiation of murmur"], "weight": 18 },
+      { "answer": "slow rising pulse", "aliases": ["pulsus parvus et tardus", "delayed carotid upstroke", "plateau pulse", "anacrotic pulse", "slow rising carotid pulse"], "weight": 25 },
+      { "answer": "narrow pulse pressure", "aliases": ["low pulse pressure", "small pulse pressure", "reduced pulse pressure"], "weight": 35 },
+      { "answer": "soft second heart sound", "aliases": ["soft s2", "quiet a2", "diminished a2", "soft a2", "soft second sound"], "weight": 30 },
+      { "answer": "s4 gallop", "aliases": ["fourth heart sound", "s4", "atrial gallop", "fourth heart sound gallop"], "weight": 40 },
+      { "answer": "heaving apex beat", "aliases": ["sustained apex", "pressure loaded apex", "heaving apex", "sustained apical impulse"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-018",
+    "prompt_text": "Name a cause of mitral regurgitation.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept structural (leaflet/chordal/papillary) and functional (annular dilation) causes. Hypertension alone is too indirect: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "mitral valve prolapse", "aliases": ["mvp", "myxomatous degeneration", "floppy mitral valve", "barlow disease", "barlow's disease"], "weight": 15 },
+      { "answer": "rheumatic heart disease", "aliases": ["rheumatic fever", "rheumatic", "rheumatic valve disease"], "weight": 20 },
+      { "answer": "infective endocarditis", "aliases": ["endocarditis", "ie", "valve infection"], "weight": 25 },
+      { "answer": "papillary muscle rupture", "aliases": ["post mi papillary rupture", "papillary muscle dysfunction", "post mi", "ischemic papillary dysfunction"], "weight": 35 },
+      { "answer": "left ventricular dilation", "aliases": ["dilated cardiomyopathy", "functional mr", "annular dilation", "lv dilatation", "functional mitral regurgitation"], "weight": 25 },
+      { "answer": "chordal rupture", "aliases": ["ruptured chordae", "chordae tendineae rupture", "flail leaflet", "flail mitral leaflet"], "weight": 40 },
+      { "answer": "connective tissue disease", "aliases": ["marfan syndrome", "marfan", "ehlers danlos", "marfans", "ehlers danlos syndrome"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-019",
+    "prompt_text": "Name a cause of a pansystolic murmur.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Holosystolic murmurs only: mitral regurgitation, tricuspid regurgitation, ventricular septal defect. Aortic stenosis (ejection systolic) is incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "mitral regurgitation", "aliases": ["mr", "mitral incompetence"], "weight": 12 },
+      { "answer": "tricuspid regurgitation", "aliases": ["tr", "tricuspid incompetence"], "weight": 18 },
+      { "answer": "ventricular septal defect", "aliases": ["vsd", "ventricular septal perforation", "post mi vsd"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "cardio-020",
+    "prompt_text": "Name a complication of mitral stenosis.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept consequences of raised left atrial pressure/size and pulmonary congestion. Angina is not a typical complication of MS: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "atrial fibrillation", "aliases": ["af", "afib", "new onset af"], "weight": 12 },
+      { "answer": "pulmonary hypertension", "aliases": ["pulmonary htn", "secondary pulmonary hypertension", "pulmonary arterial hypertension"], "weight": 20 },
+      { "answer": "left atrial enlargement", "aliases": ["la enlargement", "la dilation", "giant left atrium", "left atrial dilatation"], "weight": 18 },
+      { "answer": "systemic embolism", "aliases": ["stroke", "embolic stroke", "cerebral embolism", "peripheral emboli", "thromboembolism"], "weight": 25 },
+      { "answer": "hemoptysis", "aliases": ["coughing blood", "blood in sputum", "pulmonary apoplexy", "haemoptysis"], "weight": 35 },
+      { "answer": "hoarseness", "aliases": ["ortner syndrome", "ortner's syndrome", "cardiovocal syndrome", "recurrent laryngeal nerve palsy"], "weight": 60 },
+      { "answer": "dysphagia", "aliases": ["difficulty swallowing", "esophageal compression", "oesophageal compression"], "weight": 55 },
+      { "answer": "right heart failure", "aliases": ["right sided heart failure", "cor pulmonale", "peripheral edema from ms"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-021",
+    "prompt_text": "Name a clinical finding in cardiac tamponade.",
+    "topic": "cardiology",
+    "subtopic": "pericardium",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept Beck's triad components, pulsus paradoxus, tachycardia and electrical alternans. Kussmaul sign is classically constriction, not tamponade: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypotension", "aliases": ["low blood pressure", "low bp", "shock", "reduced blood pressure"], "weight": 12 },
+      { "answer": "raised jugular venous pressure", "aliases": ["raised jvp", "elevated jvp", "distended neck veins", "jugular venous distension"], "weight": 15 },
+      { "answer": "muffled heart sounds", "aliases": ["quiet heart sounds", "distant heart sounds", "soft heart sounds"], "weight": 18 },
+      { "answer": "pulsus paradoxus", "aliases": ["paradoxical pulse", "exaggerated respiratory bp variation", "pulsus paradox"], "weight": 30 },
+      { "answer": "electrical alternans", "aliases": ["alternans", "alternating qrs amplitude", "qrs alternans"], "weight": 40 },
+      { "answer": "tachycardia", "aliases": ["fast heart rate", "sinus tachycardia", "raised heart rate"], "weight": 12 },
+      { "answer": "beck triad", "aliases": ["beck's triad", "becks triad"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-022",
+    "prompt_text": "Name a cause of cardiac tamponade.",
+    "topic": "cardiology",
+    "subtopic": "pericardium",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept causes of rapid pericardial fluid or blood accumulation (malignant effusion, trauma, rupture, dissection, uremia, post-procedure, pericarditis).",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "malignancy", "aliases": ["malignant effusion", "cancer", "metastatic disease", "lung cancer", "malignant pericardial effusion"], "weight": 20 },
+      { "answer": "trauma", "aliases": ["penetrating trauma", "chest trauma", "stab wound", "blunt chest trauma"], "weight": 15 },
+      { "answer": "ventricular free wall rupture", "aliases": ["post mi rupture", "free wall rupture", "myocardial rupture", "post infarct rupture"], "weight": 35 },
+      { "answer": "aortic dissection", "aliases": ["type a dissection", "ascending aortic dissection", "dissection into pericardium"], "weight": 30 },
+      { "answer": "uremic pericarditis", "aliases": ["uremia", "uraemia", "renal failure", "dialysis pericarditis"], "weight": 30 },
+      { "answer": "cardiac surgery", "aliases": ["post operative bleeding", "post cabg", "post cardiac surgery"], "weight": 25 },
+      { "answer": "viral pericarditis", "aliases": ["pericarditis", "viral", "idiopathic pericarditis", "pericardial effusion from pericarditis"], "weight": 20 },
+      { "answer": "iatrogenic perforation", "aliases": ["catheter perforation", "pacemaker perforation", "ablation complication", "procedure complication", "central line perforation"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-023",
+    "prompt_text": "Name a risk factor for aortic dissection.",
+    "topic": "cardiology",
+    "subtopic": "aorta",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept connective tissue disorders, hemodynamic stress, structural aortic disease, stimulants, pregnancy and trauma. Smoking is mainly an aneurysm risk factor: incorrect for dissection.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypertension", "aliases": ["high blood pressure", "htn", "uncontrolled hypertension", "chronic hypertension"], "weight": 8 },
+      { "answer": "marfan syndrome", "aliases": ["marfan", "marfans", "marfan's"], "weight": 30 },
+      { "answer": "bicuspid aortic valve", "aliases": ["bicuspid valve", "bav"], "weight": 30 },
+      { "answer": "ehlers danlos syndrome", "aliases": ["ehlers danlos", "eds", "vascular ehlers danlos"], "weight": 45 },
+      { "answer": "cocaine use", "aliases": ["cocaine", "crack cocaine", "stimulant use", "amphetamine use"], "weight": 35 },
+      { "answer": "pregnancy", "aliases": ["peripartum", "third trimester", "postpartum", "pregnant"], "weight": 40 },
+      { "answer": "trauma", "aliases": ["deceleration injury", "chest trauma", "blunt trauma"], "weight": 25 },
+      { "answer": "atherosclerosis", "aliases": ["atheroma", "vascular disease", "aortic atheroma"], "weight": 20 },
+      { "answer": "family history", "aliases": ["family history of dissection", "genetic predisposition", "familial dissection"], "weight": 25 },
+      { "answer": "coarctation of the aorta", "aliases": ["coarctation", "aortic coarctation"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-024",
+    "prompt_text": "Name a symptom of aortic dissection.",
+    "topic": "cardiology",
+    "subtopic": "aorta",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept pain character (tearing/ripping), migration to back/interscapular region, and branch-vessel symptoms (syncope, stroke, abdominal pain). Plain 'chest pain' without character is acceptable as novel with low weight.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tearing chest pain", "aliases": ["tearing pain", "ripping chest pain", "severe tearing pain", "tearing sensation"], "weight": 10 },
+      { "answer": "pain radiating to the back", "aliases": ["back pain", "interscapular pain", "pain between shoulder blades", "radiating to back", "migrating pain"], "weight": 15 },
+      { "answer": "syncope", "aliases": ["fainting", "collapse", "loss of consciousness"], "weight": 30 },
+      { "answer": "stroke symptoms", "aliases": ["focal neurology", "hemiparesis", "neurological deficit", "weakness", "limb weakness"], "weight": 40 },
+      { "answer": "abdominal pain", "aliases": ["mesenteric ischemia pain", "abdominal pain from malperfusion"], "weight": 35 },
+      { "answer": "dyspnea", "aliases": ["shortness of breath", "breathlessness", "dyspnoea"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-025",
+    "prompt_text": "Name a cause of secondary hypertension.",
+    "topic": "cardiology",
+    "subtopic": "hypertension",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept identifiable secondary causes (renal, endocrine, vascular, drug-related, sleep apnea). Obesity, stress, salt intake and family history are primary hypertension risk factors: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "renal artery stenosis", "aliases": ["ras", "renovascular hypertension", "fibromuscular dysplasia"], "weight": 20 },
+      { "answer": "chronic kidney disease", "aliases": ["ckd", "renal failure", "renal parenchymal disease", "kidney disease"], "weight": 15 },
+      { "answer": "primary aldosteronism", "aliases": ["conn syndrome", "conn's syndrome", "aldosteronism", "hyperaldosteronism", "aldosterone excess"], "weight": 30 },
+      { "answer": "pheochromocytoma", "aliases": ["phaeochromocytoma", "catecholamine secreting tumor", "paraganglioma"], "weight": 30 },
+      { "answer": "cushing syndrome", "aliases": ["cushing's syndrome", "cortisol excess", "hypercortisolism", "exogenous steroids"], "weight": 30 },
+      { "answer": "obstructive sleep apnea", "aliases": ["osa", "sleep apnea", "sleep apnoea"], "weight": 25 },
+      { "answer": "coarctation of the aorta", "aliases": ["coarctation", "aortic coarctation"], "weight": 40 },
+      { "answer": "thyroid disease", "aliases": ["hyperthyroidism", "hypothyroidism", "thyrotoxicosis"], "weight": 30 },
+      { "answer": "oral contraceptive pill", "aliases": ["ocp", "combined pill", "estrogen therapy", "contraceptive pill", "oral contraceptives"], "weight": 25 },
+      { "answer": "licorice", "aliases": ["liquorice", "glycyrrhizin", "excessive liquorice"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "cardio-026",
+    "prompt_text": "Name a first-line drug class for uncomplicated hypertension.",
+    "topic": "cardiology",
+    "subtopic": "hypertension",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept ACE inhibitors, ARBs, calcium channel blockers and thiazide/thiazide-like diuretics (A/C/D). Beta blockers are not first-line for uncomplicated hypertension: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ace inhibitor", "aliases": ["acei", "ramipril", "lisinopril", "enalapril", "perindopril", "captopril"], "weight": 10 },
+      { "answer": "angiotensin receptor blocker", "aliases": ["arb", "losartan", "candesartan", "irbesartan", "valsartan", "sartan"], "weight": 12 },
+      { "answer": "calcium channel blocker", "aliases": ["ccb", "amlodipine", "nifedipine", "felodipine", "dihydropyridine"], "weight": 12 },
+      { "answer": "thiazide diuretic", "aliases": ["thiazide", "bendroflumethiazide", "hydrochlorothiazide", "indapamide", "chlorthalidone", "thiazide like diuretic"], "weight": 15 }
+    ]
+  },
+  {
+    "id": "cardio-027",
+    "prompt_text": "Name a side effect of ACE inhibitors.",
+    "topic": "cardiology",
+    "subtopic": "pharmacology",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept recognized adverse effects. Hypokalemia is the wrong direction (ACE inhibitors raise potassium): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "dry cough", "aliases": ["persistent cough", "cough", "ace cough", "tickly cough"], "weight": 8 },
+      { "answer": "hyperkalemia", "aliases": ["high potassium", "hyperkalaemia", "raised potassium"], "weight": 20 },
+      { "answer": "angioedema", "aliases": ["angioneurotic edema", "lip swelling", "tongue swelling", "face swelling", "angio oedema"], "weight": 35 },
+      { "answer": "first dose hypotension", "aliases": ["postural hypotension", "hypotension", "dizziness on standing", "first dose drop in bp"], "weight": 25 },
+      { "answer": "renal impairment", "aliases": ["acute kidney injury", "aki", "worsening renal function", "creatinine rise"], "weight": 30 },
+      { "answer": "taste disturbance", "aliases": ["dysgeusia", "metallic taste", "altered taste"], "weight": 45 },
+      { "answer": "teratogenicity", "aliases": ["fetal harm", "contraindicated in pregnancy", "birth defects", "fetopathy"], "weight": 40 },
+      { "answer": "rash", "aliases": ["skin rash", "maculopapular rash"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-028",
+    "prompt_text": "Name an ECG change of hyperkalemia.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept progressive hyperkalemic changes. U waves and flattened T waves belong to hypokalemia: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tall tented t waves", "aliases": ["peaked t waves", "tented t waves", "tall t waves", "peaked t", "tented t"], "weight": 12 },
+      { "answer": "widened qrs", "aliases": ["wide qrs", "qrs widening", "broad qrs", "qrs prolongation"], "weight": 25 },
+      { "answer": "flattened p waves", "aliases": ["absent p waves", "loss of p waves", "small p waves", "p wave flattening"], "weight": 30 },
+      { "answer": "prolonged pr interval", "aliases": ["pr prolongation", "long pr", "first degree block", "long pr interval"], "weight": 30 },
+      { "answer": "sine wave pattern", "aliases": ["sine wave", "sinusoidal pattern", "pre arrest sine wave"], "weight": 45 },
+      { "answer": "bradycardia", "aliases": ["slow heart rate", "junctional rhythm", "idioventricular rhythm"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-029",
+    "prompt_text": "Name an ECG change of hypokalemia.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept hypokalemic changes. Tall tented T waves belong to hyperkalemia: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "flattened t waves", "aliases": ["flat t waves", "t wave flattening", "low amplitude t waves"], "weight": 20 },
+      { "answer": "u waves", "aliases": ["prominent u waves", "visible u waves", "u wave"], "weight": 25 },
+      { "answer": "st depression", "aliases": ["st segment depression", "downsloping st"], "weight": 25 },
+      { "answer": "long qu interval", "aliases": ["prolonged qu", "qu prolongation", "apparent long qt", "pseudo prolonged qt"], "weight": 40 },
+      { "answer": "t wave inversion", "aliases": ["inverted t waves", "t inversion"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "cardio-030",
+    "prompt_text": "Name a drug class that improves survival in heart failure with reduced ejection fraction.",
+    "topic": "cardiology",
+    "subtopic": "heart failure",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept mortality-benefit classes: ACE inhibitors, ARBs, evidence-based beta blockers, ARNI, MRAs, SGLT2 inhibitors. Loop diuretics (symptomatic only), digoxin (no mortality benefit) and ivabradine (hospitalization benefit only) are incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ace inhibitor", "aliases": ["acei", "ramipril", "lisinopril", "enalapril"], "weight": 10 },
+      { "answer": "angiotensin receptor blocker", "aliases": ["arb", "losartan", "candesartan", "valsartan"], "weight": 12 },
+      { "answer": "beta blocker", "aliases": ["bisoprolol", "carvedilol", "metoprolol succinate", "nebivolol", "evidence based beta blocker"], "weight": 10 },
+      { "answer": "arni", "aliases": ["sacubitril valsartan", "entresto", "sacubitril", "neprilysin inhibitor", "angiotensin receptor neprilysin inhibitor"], "weight": 25 },
+      { "answer": "mineralocorticoid receptor antagonist", "aliases": ["mra", "spironolactone", "eplerenone", "aldosterone antagonist"], "weight": 18 },
+      { "answer": "sglt2 inhibitor", "aliases": ["sglt2i", "dapagliflozin", "empagliflozin", "gliflozin"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "cardio-031",
+    "prompt_text": "Name a side effect of amiodarone.",
+    "topic": "cardiology",
+    "subtopic": "pharmacology",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept recognized amiodarone toxicities (thyroid, lung, eye, liver, skin, neuro, QT, bradycardia). Renal failure is not a typical amiodarone toxicity: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "thyroid dysfunction", "aliases": ["hypothyroidism", "hyperthyroidism", "amiodarone induced thyrotoxicosis", "thyroid problems"], "weight": 15 },
+      { "answer": "pulmonary fibrosis", "aliases": ["pulmonary toxicity", "interstitial pneumonitis", "lung fibrosis", "amiodarone lung"], "weight": 30 },
+      { "answer": "corneal deposits", "aliases": ["corneal microdeposits", "cornea verticillata", "eye deposits", "corneal micro deposits"], "weight": 35 },
+      { "answer": "hepatotoxicity", "aliases": ["liver toxicity", "raised lfts", "hepatitis", "liver injury"], "weight": 25 },
+      { "answer": "photosensitivity", "aliases": ["sun sensitivity", "photosensitive rash", "phototoxicity"], "weight": 30 },
+      { "answer": "blue grey skin discoloration", "aliases": ["slate grey skin", "skin pigmentation", "gray skin", "blue man syndrome"], "weight": 45 },
+      { "answer": "peripheral neuropathy", "aliases": ["neuropathy", "nerve damage", "sensorimotor neuropathy"], "weight": 45 },
+      { "answer": "qt prolongation", "aliases": ["long qt", "prolonged qt", "qt interval prolongation"], "weight": 20 },
+      { "answer": "bradycardia", "aliases": ["heart block", "bradyarrhythmia", "sinus bradycardia"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-032",
+    "prompt_text": "Name a cause of dilated cardiomyopathy.",
+    "topic": "cardiology",
+    "subtopic": "cardiomyopathy",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept toxic, inflammatory, genetic, infiltrative, endocrine/nutritional, peripartum and tachycardia-mediated causes. Long-standing hypertension is acceptable as novel with moderate weight.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "alcohol", "aliases": ["alcoholic cardiomyopathy", "alcohol excess", "chronic alcoholism", "alcohol misuse"], "weight": 15 },
+      { "answer": "myocarditis", "aliases": ["viral myocarditis", "post viral", "coxsackie myocarditis"], "weight": 20 },
+      { "answer": "genetic predisposition", "aliases": ["familial", "family history", "inherited", "titin mutation", "ttn mutation", "lmna mutation"], "weight": 25 },
+      { "answer": "cardiotoxic chemotherapy", "aliases": ["doxorubicin", "adriamycin", "anthracycline", "daunorubicin", "trastuzumab"], "weight": 40 },
+      { "answer": "hemochromatosis", "aliases": ["iron overload", "haemochromatosis"], "weight": 45 },
+      { "answer": "peripartum cardiomyopathy", "aliases": ["peripartum", "pregnancy related", "postpartum cardiomyopathy"], "weight": 40 },
+      { "answer": "thiamine deficiency", "aliases": ["wet beriberi", "vitamin b1 deficiency", "beriberi"], "weight": 55 },
+      { "answer": "chagas disease", "aliases": ["chagas", "trypanosoma cruzi"], "weight": 55 },
+      { "answer": "tachycardia mediated cardiomyopathy", "aliases": ["tachycardia induced", "chronic tachyarrhythmia", "persistent fast af", "tachycardiomyopathy"], "weight": 45 },
+      { "answer": "cocaine", "aliases": ["cocaine cardiomyopathy", "stimulant use", "methamphetamine"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-033",
+    "prompt_text": "Name an echocardiographic feature of hypertrophic cardiomyopathy.",
+    "topic": "cardiology",
+    "subtopic": "cardiomyopathy",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept morphological and functional HCM features. A dilated left ventricle with thin walls is the opposite picture (DCM): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "asymmetric septal hypertrophy", "aliases": ["ash", "septal hypertrophy", "asymmetric hypertrophy", "thickened septum"], "weight": 15 },
+      { "answer": "systolic anterior motion of the mitral valve", "aliases": ["sam", "sam of mitral valve", "anterior mitral leaflet motion", "systolic anterior motion"], "weight": 30 },
+      { "answer": "lvot obstruction", "aliases": ["lvot gradient", "left ventricular outflow tract gradient", "dynamic lvot obstruction", "outflow gradient"], "weight": 25 },
+      { "answer": "small lv cavity", "aliases": ["small left ventricle", "reduced cavity size", "slit like cavity", "small ventricular cavity"], "weight": 35 },
+      { "answer": "diastolic dysfunction", "aliases": ["impaired relaxation", "abnormal filling", "diastolic impairment"], "weight": 25 },
+      { "answer": "apical hypertrophy", "aliases": ["apical variant", "yamaguchi syndrome", "apical hcm"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-034",
+    "prompt_text": "Name a cause of sudden cardiac death in a young athlete.",
+    "topic": "cardiology",
+    "subtopic": "sudden death",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept structural and electrical causes typical in the young. Coronary atherosclerosis is the dominant cause in older adults, not young athletes: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "hypertrophic cardiomyopathy", "aliases": ["hcm", "hocm", "hypertrophic obstructive cardiomyopathy"], "weight": 12 },
+      { "answer": "anomalous coronary artery", "aliases": ["anomalous coronary origin", "anomalous coronary", "aberrant coronary artery"], "weight": 35 },
+      { "answer": "arrhythmogenic right ventricular cardiomyopathy", "aliases": ["arvc", "arvd", "arrhythmogenic cardiomyopathy", "right ventricular dysplasia"], "weight": 40 },
+      { "answer": "long qt syndrome", "aliases": ["lqts", "congenital long qt", "romano ward syndrome"], "weight": 30 },
+      { "answer": "brugada syndrome", "aliases": ["brugada"], "weight": 40 },
+      { "answer": "commotio cordis", "aliases": ["chest impact", "blunt chest trauma", "projectile impact to chest"], "weight": 50 },
+      { "answer": "wolff parkinson white syndrome", "aliases": ["wpw", "accessory pathway", "pre excitation"], "weight": 35 },
+      { "answer": "myocarditis", "aliases": ["viral myocarditis"], "weight": 30 },
+      { "answer": "aortic dissection", "aliases": ["marfan related dissection", "marfan syndrome dissection"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-035",
+    "prompt_text": "Name an ECG feature of Wolff-Parkinson-White syndrome.",
+    "topic": "cardiology",
+    "subtopic": "ecg",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the pre-excitation triad: short PR, delta wave, widened QRS. A prolonged PR interval is the opposite: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "short pr interval", "aliases": ["pr under 120ms", "short pr", "pr less than 120", "pr < 120 ms"], "weight": 15 },
+      { "answer": "delta wave", "aliases": ["slurred qrs upstroke", "delta waves", "slurred upstroke", "slurring of qrs"], "weight": 12 },
+      { "answer": "wide qrs", "aliases": ["widened qrs", "broad qrs", "qrs over 120ms", "qrs prolongation"], "weight": 18 }
+    ]
+  },
+  {
+    "id": "cardio-036",
+    "prompt_text": "Name an intravenous drug used to terminate acute SVT.",
+    "topic": "cardiology",
+    "subtopic": "management",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept AV-nodal blocking IV drugs used acutely: adenosine (first-line), verapamil, diltiazem, IV beta blockers. Amiodarone is not first-line for regular narrow-complex SVT; digoxin is too slow: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "adenosine", "aliases": ["adenocard", "adenosine bolus", "iv adenosine"], "weight": 8 },
+      { "answer": "verapamil", "aliases": ["iv verapamil"], "weight": 30 },
+      { "answer": "diltiazem", "aliases": ["iv diltiazem"], "weight": 35 },
+      { "answer": "beta blocker", "aliases": ["iv metoprolol", "esmolol", "iv beta blocker", "iv propranolol"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-037",
+    "prompt_text": "Name a vagal maneuver used to treat SVT.",
+    "topic": "cardiology",
+    "subtopic": "management",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept maneuvers that raise vagal tone: Valsalva (including modified), carotid sinus massage (after excluding bruits), diving reflex/ice water, gag stimulation. 'Cough CPR' is a different concept: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "valsalva maneuver", "aliases": ["valsalva", "straining", "bearing down", "modified valsalva", "blowing into a syringe"], "weight": 10 },
+      { "answer": "carotid sinus massage", "aliases": ["carotid massage", "carotid pressure", "carotid sinus pressure"], "weight": 25 },
+      { "answer": "ice water immersion", "aliases": ["diving reflex", "cold water face immersion", "ice pack to face", "cold stimulus to face"], "weight": 40 },
+      { "answer": "gag reflex stimulation", "aliases": ["gagging", "pharyngeal stimulation", "inducing gag"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-038",
+    "prompt_text": "Name a clinical sign of coarctation of the aorta.",
+    "topic": "cardiology",
+    "subtopic": "congenital",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept upper-vs-lower limb pressure/pulse differences and collateral signs. Bounding pulses everywhere is not coarctation: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "radio femoral delay", "aliases": ["radiofemoral delay", "femoral delay", "delayed femoral pulse", "brachio femoral delay"], "weight": 25 },
+      { "answer": "upper limb hypertension", "aliases": ["arm hypertension", "high bp in arms", "arm leg bp gradient", "blood pressure gradient"], "weight": 20 },
+      { "answer": "weak femoral pulses", "aliases": ["absent femoral pulses", "diminished femorals", "weak leg pulses", "reduced femoral pulses"], "weight": 20 },
+      { "answer": "rib notching", "aliases": ["rib notch", "inferior rib notching", "roentgen sign"], "weight": 40 },
+      { "answer": "interscapular murmur", "aliases": ["back murmur", "murmur over the back", "continuous back murmur"], "weight": 45 },
+      { "answer": "leg claudication", "aliases": ["exercise leg pain", "cold legs", "leg fatigue on exertion"], "weight": 35 },
+      { "answer": "lower limb hypotension", "aliases": ["low leg blood pressure", "leg hypotension", "low bp in legs"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "cardio-039",
+    "prompt_text": "Name a cyanotic congenital heart lesion.",
+    "topic": "cardiology",
+    "subtopic": "congenital",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept right-to-left shunt lesions (the five T's and related). Isolated VSD, ASD or PDA are acyanotic (left-to-right): incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tetralogy of fallot", "aliases": ["tof", "fallot", "fallot's tetralogy", "fallots tetralogy"], "weight": 15 },
+      { "answer": "transposition of the great arteries", "aliases": ["tga", "d tga", "great artery transposition"], "weight": 20 },
+      { "answer": "tricuspid atresia", "aliases": ["absent tricuspid valve"], "weight": 35 },
+      { "answer": "truncus arteriosus", "aliases": ["persistent truncus arteriosus", "common arterial trunk"], "weight": 40 },
+      { "answer": "total anomalous pulmonary venous return", "aliases": ["tapvr", "tapvd", "anomalous pulmonary venous drainage"], "weight": 45 },
+      { "answer": "pulmonary atresia", "aliases": ["pulmonary valve atresia"], "weight": 40 },
+      { "answer": "hypoplastic left heart syndrome", "aliases": ["hlhs", "hypoplastic left heart"], "weight": 40 },
+      { "answer": "ebstein anomaly", "aliases": ["ebstein's anomaly", "ebstein"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-040",
+    "prompt_text": "Name a component of the tetralogy of Fallot.",
+    "topic": "cardiology",
+    "subtopic": "congenital",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Exactly four components: VSD, overriding aorta, RVOT obstruction/pulmonary stenosis, right ventricular hypertrophy. ASD makes it a pentalogy, not tetralogy: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ventricular septal defect", "aliases": ["vsd", "large vsd", "malaligned vsd"], "weight": 12 },
+      { "answer": "overriding aorta", "aliases": ["aortic override", "overriding aortic root", "overriding of the aorta"], "weight": 20 },
+      { "answer": "pulmonary stenosis", "aliases": ["rvot obstruction", "right ventricular outflow obstruction", "infundibular stenosis", "subpulmonary stenosis"], "weight": 18 },
+      { "answer": "right ventricular hypertrophy", "aliases": ["rvh", "rv hypertrophy", "right ventricle hypertrophy"], "weight": 18 }
+    ]
+  },
+  {
+    "id": "cardio-041",
+    "prompt_text": "Name a cause of raised troponin other than myocardial infarction.",
+    "topic": "cardiology",
+    "subtopic": "biomarkers",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept non-ACS causes of myocardial injury. Unstable angina by definition does not raise troponin: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "pulmonary embolism", "aliases": ["pe", "large pe", "submassive pe", "massive pe"], "weight": 20 },
+      { "answer": "myocarditis", "aliases": ["myopericarditis", "viral myocarditis"], "weight": 25 },
+      { "answer": "sepsis", "aliases": ["severe infection", "septic shock", "critical illness"], "weight": 25 },
+      { "answer": "renal failure", "aliases": ["ckd", "chronic kidney disease", "renal impairment", "esrd"], "weight": 25 },
+      { "answer": "heart failure", "aliases": ["acute heart failure", "decompensated heart failure", "cardiac failure"], "weight": 20 },
+      { "answer": "takotsubo cardiomyopathy", "aliases": ["takotsubo", "stress cardiomyopathy", "broken heart syndrome"], "weight": 35 },
+      { "answer": "tachyarrhythmia", "aliases": ["svt", "af with fast rate", "rapid atrial fibrillation", "tachycardia"], "weight": 30 },
+      { "answer": "cardiac contusion", "aliases": ["blunt cardiac injury", "chest trauma", "myocardial contusion"], "weight": 40 },
+      { "answer": "subarachnoid hemorrhage", "aliases": ["sah", "intracranial bleed", "neurogenic stunned myocardium", "stroke"], "weight": 45 },
+      { "answer": "cardioversion or ablation", "aliases": ["dc cardioversion", "ablation", "cardiac procedure", "defibrillation"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-042",
+    "prompt_text": "Name a complication of acute myocardial infarction.",
+    "topic": "cardiology",
+    "subtopic": "ischemic heart disease",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept mechanical, electrical, inflammatory and embolic complications. Aortic dissection is a differential diagnosis, not a complication of MI: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ventricular fibrillation", "aliases": ["vf", "cardiac arrest", "arrhythmia", "ventricular tachycardia", "vt"], "weight": 12 },
+      { "answer": "cardiogenic shock", "aliases": ["heart failure", "pump failure", "acute heart failure", "pulmonary edema"], "weight": 15 },
+      { "answer": "papillary muscle rupture", "aliases": ["acute mitral regurgitation", "papillary rupture", "severe acute mr"], "weight": 35 },
+      { "answer": "ventricular septal rupture", "aliases": ["vsd", "septal rupture", "post mi vsd", "acquired vsd"], "weight": 40 },
+      { "answer": "free wall rupture", "aliases": ["cardiac rupture", "tamponade", "myocardial rupture", "hemopericardium"], "weight": 40 },
+      { "answer": "dressler syndrome", "aliases": ["dressler's syndrome", "post mi pericarditis", "pericarditis", "dresslers"], "weight": 30 },
+      { "answer": "left ventricular aneurysm", "aliases": ["lv aneurysm", "ventricular aneurysm"], "weight": 35 },
+      { "answer": "mural thrombus", "aliases": ["lv thrombus", "systemic embolism", "embolic stroke", "thromboembolism"], "weight": 35 },
+      { "answer": "mitral regurgitation", "aliases": ["mr", "ischemic mr", "ischemic mitral regurgitation"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-043",
+    "prompt_text": "Name a class of lipid-lowering therapy.",
+    "topic": "cardiology",
+    "subtopic": "lipids",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept established lipid-lowering classes. Over-the-counter fish oil supplements are incorrect; prescription icosapent ethyl is acceptable as novel.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "statin", "aliases": ["hmg coa reductase inhibitor", "atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "statins"], "weight": 8 },
+      { "answer": "ezetimibe", "aliases": ["cholesterol absorption inhibitor", "zetia"], "weight": 20 },
+      { "answer": "pcsk9 inhibitor", "aliases": ["pcsk9", "evolocumab", "alirocumab", "repatha", "praluent", "pcsk9 monoclonal antibody"], "weight": 35 },
+      { "answer": "fibrate", "aliases": ["fenofibrate", "bezafibrate", "gemfibrozil", "fibric acid derivative", "fibrates"], "weight": 25 },
+      { "answer": "bile acid sequestrant", "aliases": ["cholestyramine", "colestipol", "colesevelam", "resin"], "weight": 40 },
+      { "answer": "inclisiran", "aliases": ["pcsk9 sirna", "sirna therapy"], "weight": 50 },
+      { "answer": "bempedoic acid", "aliases": ["acl inhibitor", "nexletol", "atp citrate lyase inhibitor"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "cardio-044",
+    "prompt_text": "Name a diagnostic feature of metabolic syndrome.",
+    "topic": "cardiology",
+    "subtopic": "risk factors",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the five criteria: central obesity, hypertension, raised triglycerides, low HDL, impaired fasting glucose/insulin resistance. High LDL is NOT a criterion: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "central obesity", "aliases": ["abdominal obesity", "increased waist circumference", "visceral obesity", "large waist", "truncal obesity"], "weight": 12 },
+      { "answer": "hypertension", "aliases": ["high blood pressure", "raised bp", "htn"], "weight": 12 },
+      { "answer": "raised triglycerides", "aliases": ["high triglycerides", "hypertriglyceridemia", "elevated tg", "hypertriglyceridaemia"], "weight": 18 },
+      { "answer": "low hdl cholesterol", "aliases": ["low hdl", "reduced hdl", "low good cholesterol"], "weight": 18 },
+      { "answer": "impaired fasting glucose", "aliases": ["high fasting glucose", "prediabetes", "insulin resistance", "impaired glucose tolerance", "raised blood sugar"], "weight": 15 }
+    ]
+  },
+  {
+    "id": "cardio-045",
+    "prompt_text": "Name a cause of constrictive pericarditis.",
+    "topic": "cardiology",
+    "subtopic": "pericardium",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept causes of chronic pericardial injury/scarring. An acute viral illness without pericarditis is incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "tuberculosis", "aliases": ["tb", "tuberculous pericarditis"], "weight": 25 },
+      { "answer": "cardiac surgery", "aliases": ["post cardiac surgery", "post operative", "post cabg"], "weight": 25 },
+      { "answer": "radiation", "aliases": ["mediastinal radiation", "radiotherapy", "chest radiation"], "weight": 30 },
+      { "answer": "prior pericarditis", "aliases": ["viral pericarditis", "bacterial pericarditis", "purulent pericarditis", "recurrent pericarditis"], "weight": 20 },
+      { "answer": "uremia", "aliases": ["uraemia", "renal failure", "dialysis", "ckd"], "weight": 35 },
+      { "answer": "connective tissue disease", "aliases": ["rheumatoid arthritis", "sle", "lupus", "autoimmune disease"], "weight": 35 },
+      { "answer": "malignancy", "aliases": ["cancer", "metastatic disease", "malignant pericardial involvement"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-046",
+    "prompt_text": "Name a clinical sign of constrictive pericarditis.",
+    "topic": "cardiology",
+    "subtopic": "pericardium",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept signs of impaired diastolic filling with systemic congestion. Pulsus paradoxus is characteristic of tamponade, not constriction: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "kussmaul sign", "aliases": ["kussmaul's sign", "jvp rises on inspiration", "inspiratory jvp rise", "paradoxical jvp rise"], "weight": 30 },
+      { "answer": "pericardial knock", "aliases": ["knock", "early diastolic knock", "diastolic knock"], "weight": 40 },
+      { "answer": "raised jugular venous pressure", "aliases": ["raised jvp", "elevated jvp", "distended neck veins", "jugular venous distension"], "weight": 15 },
+      { "answer": "ascites", "aliases": ["fluid in the abdomen", "abdominal distension"], "weight": 20 },
+      { "answer": "peripheral edema", "aliases": ["leg swelling", "ankle edema", "peripheral oedema"], "weight": 15 },
+      { "answer": "prominent y descent", "aliases": ["rapid y descent", "steep y descent", "friedreich sign"], "weight": 50 },
+      { "answer": "hepatomegaly", "aliases": ["enlarged liver", "congestive hepatopathy"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "cardio-047",
+    "prompt_text": "Name a cause of pulmonary hypertension.",
+    "topic": "cardiology",
+    "subtopic": "pulmonary circulation",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causes across WHO groups 1-5 (left heart disease, lung disease/hypoxia, chronic thromboembolic, PAH causes). Asthma is not a typical cause: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "left heart disease", "aliases": ["heart failure", "mitral stenosis", "lv failure", "left sided heart disease"], "weight": 10 },
+      { "answer": "copd", "aliases": ["chronic obstructive pulmonary disease", "emphysema", "chronic bronchitis"], "weight": 20 },
+      { "answer": "chronic thromboembolic disease", "aliases": ["cteph", "chronic pe", "recurrent pe", "pulmonary embolism"], "weight": 30 },
+      { "answer": "obstructive sleep apnea", "aliases": ["osa", "sleep apnea", "sleep disordered breathing"], "weight": 25 },
+      { "answer": "interstitial lung disease", "aliases": ["ild", "pulmonary fibrosis", "idiopathic pulmonary fibrosis", "ipf"], "weight": 25 },
+      { "answer": "connective tissue disease", "aliases": ["scleroderma", "systemic sclerosis", "lupus", "sle", "crest syndrome"], "weight": 30 },
+      { "answer": "idiopathic pulmonary arterial hypertension", "aliases": ["ipah", "primary pulmonary hypertension", "pah", "idiopathic pah"], "weight": 25 },
+      { "answer": "hiv", "aliases": ["hiv infection", "human immunodeficiency virus"], "weight": 45 },
+      { "answer": "portal hypertension", "aliases": ["portopulmonary hypertension", "liver disease", "cirrhosis"], "weight": 45 },
+      { "answer": "anorexigens", "aliases": ["fenfluramine", "dexfenfluramine", "appetite suppressants", "fen phen"], "weight": 55 }
+    ]
+  },
+  {
+    "id": "cardio-048",
+    "prompt_text": "Name a medication that can worsen heart failure.",
+    "topic": "cardiology",
+    "subtopic": "pharmacology",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept negative inotropes and fluid-retaining drugs. Evidence-based beta blockers IMPROVE heart failure (cautious initiation): incorrect as a worsening drug.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "nsaids", "aliases": ["nsaid", "ibuprofen", "naproxen", "diclofenac", "non steroidal anti inflammatory"], "weight": 15 },
+      { "answer": "verapamil", "aliases": ["iv verapamil", "verapamil in heart failure"], "weight": 30 },
+      { "answer": "diltiazem", "aliases": ["rate limiting ccb", "iv diltiazem"], "weight": 30 },
+      { "answer": "pioglitazone", "aliases": ["thiazolidinedione", "glitazone", "rosiglitazone", "tzd"], "weight": 35 },
+      { "answer": "corticosteroids", "aliases": ["steroids", "prednisolone", "prednisone", "dexamethasone"], "weight": 25 },
+      { "answer": "itraconazole", "aliases": ["itraconazole antifungal", "ketoconazole"], "weight": 45 },
+      { "answer": "tnf inhibitor", "aliases": ["infliximab", "etanercept", "anti tnf", "adalimumab"], "weight": 45 },
+      { "answer": "saxagliptin", "aliases": ["dpp4 inhibitor", "alogliptin", "dpp 4 inhibitor"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "cardio-049",
+    "prompt_text": "Name a chest X-ray finding in heart failure.",
+    "topic": "cardiology",
+    "subtopic": "imaging",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the ABCDE findings (alveolar edema, B lines, cardiomegaly, upper lobe diversion, effusions). Pneumothorax is unrelated: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "cardiomegaly", "aliases": ["enlarged heart", "big heart", "increased cardiothoracic ratio", "enlarged cardiac silhouette"], "weight": 10 },
+      { "answer": "upper lobe blood diversion", "aliases": ["cephalization", "upper lobe diversion", "vascular redistribution", "cephalisation"], "weight": 30 },
+      { "answer": "kerley b lines", "aliases": ["kerley lines", "septal lines", "b lines", "kerley's b lines"], "weight": 30 },
+      { "answer": "pleural effusions", "aliases": ["effusion", "bilateral effusions", "fluid in the pleura", "pleural effusion"], "weight": 20 },
+      { "answer": "alveolar edema", "aliases": ["bat wing opacities", "batwing appearance", "perihilar edema", "pulmonary edema", "fluffy opacities"], "weight": 25 },
+      { "answer": "fluid in the fissures", "aliases": ["thickened fissures", "fissural fluid", "horizontal fissure fluid"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "cardio-050",
+    "prompt_text": "Name a clinical sign of aortic regurgitation.",
+    "topic": "cardiology",
+    "subtopic": "valves",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept the early diastolic murmur, hyperdynamic circulation and eponymous peripheral signs. A slow-rising pulse belongs to aortic stenosis: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "early diastolic murmur", "aliases": ["decrescendo diastolic murmur", "blowing diastolic murmur", "diastolic murmur", "early diastolic decrescendo murmur"], "weight": 10 },
+      { "answer": "collapsing pulse", "aliases": ["water hammer pulse", "corrigan pulse", "corrigan's pulse", "bounding pulse", "corrigan sign"], "weight": 20 },
+      { "answer": "wide pulse pressure", "aliases": ["increased pulse pressure", "large pulse pressure"], "weight": 20 },
+      { "answer": "de musset sign", "aliases": ["head bobbing", "head nodding", "de musset's sign", "head bobbing with pulse"], "weight": 45 },
+      { "answer": "quincke sign", "aliases": ["capillary pulsation", "nailbed pulsation", "quincke's pulse", "quincke's sign"], "weight": 50 },
+      { "answer": "traube sign", "aliases": ["pistol shot femorals", "pistol shot sound", "traube's sign", "pistol shot pulses"], "weight": 55 },
+      { "answer": "duroziez sign", "aliases": ["duroziez murmur", "femoral bruit", "duroziez's sign"], "weight": 60 },
+      { "answer": "austin flint murmur", "aliases": ["austin flint", "mid diastolic apical murmur", "austin flint rumble"], "weight": 50 },
+      { "answer": "displaced apex beat", "aliases": ["displaced apex", "laterally displaced apex", "displaced apical impulse"], "weight": 25 }
+    ]
+  }
+]

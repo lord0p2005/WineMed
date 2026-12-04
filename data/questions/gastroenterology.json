@@ -1,0 +1,219 @@
+[
+  {
+    "id": "gi-001",
+    "prompt_text": "Name a cause of acute pancreatitis.",
+    "topic": "gastroenterology",
+    "subtopic": "pancreas",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causes from the I GET SMASHED mnemonic (gallstones, ethanol, trauma, steroids, mumps, autoimmune, scorpion sting, hypercalcemia/hypertriglyceridemia, ERCP, drugs). Reject unrelated causes.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "gallstones", "aliases": ["biliary pancreatitis", "cholelithiasis", "gallstone"], "weight": 10 },
+      { "answer": "alcohol", "aliases": ["ethanol", "alcohol excess", "binge drinking"], "weight": 10 },
+      { "answer": "hypertriglyceridemia", "aliases": ["high triglycerides", "hypertriglyceridaemia", "hyperlipidemia"], "weight": 30 },
+      { "answer": "hypercalcemia", "aliases": ["high calcium", "hypercalcaemia", "hyperparathyroidism"], "weight": 35 },
+      { "answer": "ercp", "aliases": ["post ercp", "endoscopic retrograde cholangiopancreatography"], "weight": 30 },
+      { "answer": "drugs", "aliases": ["azathioprine", "valproate", "thiazide", "didanosine", "mesalazine", "drug induced"], "weight": 35 },
+      { "answer": "trauma", "aliases": ["blunt abdominal trauma", "pancreatic trauma"], "weight": 30 },
+      { "answer": "mumps", "aliases": ["mumps virus", "viral infection"], "weight": 45 },
+      { "answer": "scorpion sting", "aliases": ["scorpion venom", "scorpion bite"], "weight": 55 },
+      { "answer": "autoimmune pancreatitis", "aliases": ["autoimmune", "igg4 related disease"], "weight": 40 },
+      { "answer": "pancreatic cancer", "aliases": ["pancreatic tumor", "pancreatic malignancy", "duct obstruction"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "gi-002",
+    "prompt_text": "Name a peripheral sign of chronic liver disease.",
+    "topic": "gastroenterology",
+    "subtopic": "liver",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept peripheral stigmata of chronic liver disease. Ascites and jaundice are acceptable signs of liver disease; accept. A pericardial rub is unrelated: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "jaundice", "aliases": ["yellow skin", "icterus", "scleral icterus"], "weight": 12 },
+      { "answer": "spider naevi", "aliases": ["spider angiomas", "spider nevi", "spider telangiectasia"], "weight": 20 },
+      { "answer": "palmar erythema", "aliases": ["red palms", "liver palms"], "weight": 20 },
+      { "answer": "ascites", "aliases": ["abdominal fluid", "fluid in the abdomen"], "weight": 15 },
+      { "answer": "caput medusae", "aliases": ["dilated periumbilical veins", "abdominal wall varices"], "weight": 40 },
+      { "answer": "gynecomastia", "aliases": ["gynaecomastia", "breast enlargement in men"], "weight": 30 },
+      { "answer": "testicular atrophy", "aliases": ["small testes", "testicular shrinkage"], "weight": 40 },
+      { "answer": "dupuytren contracture", "aliases": ["dupuytrens contracture", "palmar fibromatosis"], "weight": 40 },
+      { "answer": "parotid enlargement", "aliases": ["parotid swelling", "sialosis"], "weight": 45 },
+      { "answer": "clubbing", "aliases": ["finger clubbing", "digital clubbing"], "weight": 30 },
+      { "answer": "fetor hepaticus", "aliases": ["hepatic fetor", "musty breath"], "weight": 45 },
+      { "answer": "asterixis", "aliases": ["flapping tremor", "liver flap", "hepatic flap"], "weight": 25 },
+      { "answer": "muscle wasting", "aliases": ["proximal wasting", "sarcopenia", "thin limbs"], "weight": 20 }
+    ]
+  },
+  {
+    "id": "gi-003",
+    "prompt_text": "Name a cause of upper gastrointestinal bleeding.",
+    "topic": "gastroenterology",
+    "subtopic": "bleeding",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept causes proximal to the ligament of Treitz. Hemorrhoids and diverticulosis cause lower GI bleeding: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "peptic ulcer", "aliases": ["duodenal ulcer", "gastric ulcer", "peptic ulcer disease", "pud"], "weight": 10 },
+      { "answer": "esophageal varices", "aliases": ["varices", "variceal bleeding", "oesophageal varices", "gastric varices"], "weight": 15 },
+      { "answer": "mallory weiss tear", "aliases": ["mallory weiss", "mucosal tear at ge junction", "retching tear"], "weight": 25 },
+      { "answer": "gastritis", "aliases": ["erosive gastritis", "gastric erosions", "erosions"], "weight": 15 },
+      { "answer": "esophagitis", "aliases": ["oesophagitis", "reflux esophagitis", "severe gerd"], "weight": 25 },
+      { "answer": "gastric cancer", "aliases": ["stomach cancer", "gastric malignancy", "gastric carcinoma"], "weight": 30 },
+      { "answer": "dieulafoy lesion", "aliases": ["dieulafoy", "dieulafoy's lesion"], "weight": 50 },
+      { "answer": "aortoenteric fistula", "aliases": ["aorto enteric fistula", "aortoduodenal fistula"], "weight": 55 },
+      { "answer": "angiodysplasia", "aliases": ["vascular malformation", "arteriovenous malformation", "avm"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "gi-004",
+    "prompt_text": "Name a complication of cirrhosis.",
+    "topic": "gastroenterology",
+    "subtopic": "liver",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept decompensation events and sequelae of portal hypertension. Acute pancreatitis is not a direct complication of cirrhosis: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "ascites", "aliases": ["fluid retention", "abdominal fluid"], "weight": 12 },
+      { "answer": "variceal bleeding", "aliases": ["esophageal varices", "variceal hemorrhage", "bleeding varices"], "weight": 15 },
+      { "answer": "hepatic encephalopathy", "aliases": ["encephalopathy", "liver coma", "hepatic coma"], "weight": 18 },
+      { "answer": "spontaneous bacterial peritonitis", "aliases": ["sbp", "infected ascites"], "weight": 30 },
+      { "answer": "hepatorenal syndrome", "aliases": ["hrs", "hepatorenal failure"], "weight": 35 },
+      { "answer": "hepatocellular carcinoma", "aliases": ["hcc", "liver cancer", "primary liver cancer"], "weight": 25 },
+      { "answer": "portal hypertension", "aliases": ["portal htn", "raised portal pressure"], "weight": 15 },
+      { "answer": "coagulopathy", "aliases": ["raised inr", "clotting disorder", "prolonged prothrombin time"], "weight": 20 },
+      { "answer": "hypersplenism", "aliases": ["splenomegaly with cytopenias", "thrombocytopenia", "enlarged spleen"], "weight": 35 },
+      { "answer": "jaundice", "aliases": ["hyperbilirubinemia", "icterus"], "weight": 12 }
+    ]
+  },
+  {
+    "id": "gi-005",
+    "prompt_text": "Name a feature of Crohn's disease.",
+    "topic": "gastroenterology",
+    "subtopic": "ibd",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept features that distinguish Crohn's disease. Continuous colonic inflammation starting at the rectum and crypt abscesses are features of ulcerative colitis: incorrect for this prompt.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "skip lesions", "aliases": ["skip areas", "discontinuous inflammation", "patchy inflammation"], "weight": 20 },
+      { "answer": "transmural inflammation", "aliases": ["full thickness inflammation", "transmural involvement"], "weight": 20 },
+      { "answer": "non caseating granulomas", "aliases": ["granulomas", "non caseating granuloma", "granulomatous inflammation"], "weight": 30 },
+      { "answer": "fistulae", "aliases": ["fistulas", "enterocutaneous fistula", "perianal fistula"], "weight": 30 },
+      { "answer": "strictures", "aliases": ["stricturing disease", "bowel obstruction", "fibrotic stricture"], "weight": 25 },
+      { "answer": "perianal disease", "aliases": ["perianal tags", "perianal abscess", "anal fissures"], "weight": 25 },
+      { "answer": "terminal ileitis", "aliases": ["terminal ileum involvement", "ileal disease", "right iliac fossa pain"], "weight": 15 },
+      { "answer": "cobblestoning", "aliases": ["cobblestone mucosa", "cobblestone appearance"], "weight": 35 },
+      { "answer": "mouth ulcers", "aliases": ["aphthous ulcers", "oral ulceration"], "weight": 25 },
+      { "answer": "creeping fat", "aliases": ["fat wrapping", "mesenteric fat wrapping"], "weight": 45 }
+    ]
+  },
+  {
+    "id": "gi-006",
+    "prompt_text": "Name a feature of ulcerative colitis.",
+    "topic": "gastroenterology",
+    "subtopic": "ibd",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept features of ulcerative colitis. Skip lesions, transmural inflammation, granulomas and fistulae are features of Crohn's disease: incorrect for this prompt.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "continuous colonic inflammation", "aliases": ["continuous involvement", "continuous inflammation", "no skip lesions"], "weight": 15 },
+      { "answer": "mucosal inflammation", "aliases": ["mucosa and submucosa only", "superficial inflammation", "mucosal disease"], "weight": 20 },
+      { "answer": "rectal involvement", "aliases": ["always involves rectum", "proctitis", "starts at rectum"], "weight": 12 },
+      { "answer": "bloody diarrhea", "aliases": ["bloody diarrhoea", "blood and mucus per rectum", "bloody stools"], "weight": 10 },
+      { "answer": "crypt abscesses", "aliases": ["cryptitis", "crypt abscess", "neutrophilic crypt infiltration"], "weight": 30 },
+      { "answer": "pseudopolyps", "aliases": ["inflammatory pseudopolyps", "pseudopolyposis"], "weight": 30 },
+      { "answer": "lead pipe colon", "aliases": ["loss of haustrations", "featureless colon", "ahaustral colon"], "weight": 40 },
+      { "answer": "toxic megacolon", "aliases": ["toxic dilatation", "megacolon"], "weight": 30 },
+      { "answer": "primary sclerosing cholangitis association", "aliases": ["psc", "associated psc", "sclerosing cholangitis"], "weight": 35 }
+    ]
+  },
+  {
+    "id": "gi-007",
+    "prompt_text": "Name a cause of dysphagia.",
+    "topic": "gastroenterology",
+    "subtopic": "esophagus",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept mechanical obstruction and motility/neurological causes of swallowing difficulty. Odynophagia (painful swallowing) alone is a different symptom; accept only if framed as a cause of dysphagia.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "esophageal cancer", "aliases": ["oesophageal cancer", "esophageal carcinoma", "esophageal malignancy"], "weight": 15 },
+      { "answer": "achalasia", "aliases": ["oesophageal achalasia", "failure of les relaxation"], "weight": 30 },
+      { "answer": "peptic stricture", "aliases": ["benign stricture", "reflux stricture", "esophageal stricture"], "weight": 25 },
+      { "answer": "esophageal web", "aliases": ["plummer vinson syndrome", "paterson brown kelly", "oesophageal web", "post cricoid web"], "weight": 45 },
+      { "answer": "eosinophilic esophagitis", "aliases": ["eoe", "eosinophilic oesophagitis"], "weight": 35 },
+      { "answer": "stroke", "aliases": ["bulbar palsy", "pseudobulbar palsy", "neurological dysphagia", "cva"], "weight": 30 },
+      { "answer": "external compression", "aliases": ["mediastinal mass", "lung cancer compression", "goiter compression", "thyroid enlargement"], "weight": 35 },
+      { "answer": "systemic sclerosis", "aliases": ["scleroderma", "crest syndrome", "esophageal dysmotility"], "weight": 40 },
+      { "answer": "pharyngeal pouch", "aliases": ["zenker diverticulum", "zenkers diverticulum", "pharyngeal diverticulum"], "weight": 40 }
+    ]
+  },
+  {
+    "id": "gi-008",
+    "prompt_text": "Name a cause of jaundice.",
+    "topic": "gastroenterology",
+    "subtopic": "liver",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept pre-hepatic (hemolysis), hepatic and post-hepatic (obstructive) causes. Anemia without hemolysis is incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "gallstones", "aliases": ["choledocholithiasis", "common bile duct stone", "biliary obstruction", "cbd stone"], "weight": 12 },
+      { "answer": "hepatitis", "aliases": ["viral hepatitis", "alcoholic hepatitis", "hepatitis a", "hepatitis b", "hepatitis c"], "weight": 12 },
+      { "answer": "pancreatic cancer", "aliases": ["pancreatic head carcinoma", "carcinoma head of pancreas", "pancreatic malignancy"], "weight": 25 },
+      { "answer": "hemolysis", "aliases": ["haemolysis", "hemolytic anemia", "sickle cell", "g6pd deficiency", "hereditary spherocytosis"], "weight": 20 },
+      { "answer": "cirrhosis", "aliases": ["chronic liver disease", "liver failure", "decompensated cirrhosis"], "weight": 15 },
+      { "answer": "cholangiocarcinoma", "aliases": ["bile duct cancer", "klatskin tumor"], "weight": 40 },
+      { "answer": "primary sclerosing cholangitis", "aliases": ["psc", "sclerosing cholangitis"], "weight": 40 },
+      { "answer": "primary biliary cholangitis", "aliases": ["pbc", "primary biliary cirrhosis"], "weight": 40 },
+      { "answer": "drug induced liver injury", "aliases": ["paracetamol overdose", "acetaminophen toxicity", "drug induced hepatitis", "co amoxiclav"], "weight": 25 },
+      { "answer": "gilbert syndrome", "aliases": ["gilberts syndrome", "gilbert's", "unconjugated hyperbilirubinemia"], "weight": 30 },
+      { "answer": "sepsis", "aliases": ["severe infection", "cholestasis of sepsis"], "weight": 30 }
+    ]
+  },
+  {
+    "id": "gi-009",
+    "prompt_text": "Name a feature of irritable bowel syndrome.",
+    "topic": "gastroenterology",
+    "subtopic": "functional",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept Rome IV criteria and supportive features. Nocturnal diarrhea, rectal bleeding, weight loss and anemia are red flags suggesting organic disease, NOT IBS: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "abdominal pain related to defecation", "aliases": ["pain relieved by defecation", "pain improves with bowel movement", "pain associated with defecation"], "weight": 15 },
+      { "answer": "change in stool frequency", "aliases": ["altered bowel habit", "diarrhea or constipation", "variable stool frequency"], "weight": 15 },
+      { "answer": "change in stool form", "aliases": ["altered stool appearance", "loose or hard stools", "variable stool consistency"], "weight": 15 },
+      { "answer": "bloating", "aliases": ["abdominal distension", "gas", "abdominal bloating"], "weight": 12 },
+      { "answer": "mucus per rectum", "aliases": ["mucus in stool", "passage of mucus"], "weight": 30 },
+      { "answer": "no nocturnal symptoms", "aliases": ["symptoms absent at night", "no night time diarrhea", "daytime symptoms only"], "weight": 35 },
+      { "answer": "normal investigations", "aliases": ["normal blood tests", "normal colonoscopy", "no red flags", "normal examination"], "weight": 25 }
+    ]
+  },
+  {
+    "id": "gi-010",
+    "prompt_text": "Name a cause of ascites.",
+    "topic": "gastroenterology",
+    "subtopic": "liver",
+    "source": "manual",
+    "difficulty": "foundation",
+    "judge_rubric": "Accept portal hypertensive and non-portal hypertensive causes (use SAAG concept). Pneumothorax is unrelated: incorrect.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "cirrhosis", "aliases": ["portal hypertension", "liver cirrhosis", "chronic liver disease"], "weight": 10 },
+      { "answer": "heart failure", "aliases": ["right heart failure", "cardiac ascites", "congestive heart failure", "constrictive pericarditis"], "weight": 15 },
+      { "answer": "malignancy", "aliases": ["peritoneal carcinomatosis", "peritoneal metastases", "ovarian cancer", "malignant ascites"], "weight": 20 },
+      { "answer": "nephrotic syndrome", "aliases": ["hypoalbuminemia", "hypoalbuminaemia", "low albumin", "protein losing state"], "weight": 30 },
+      { "answer": "tuberculous peritonitis", "aliases": ["tb peritonitis", "abdominal tb", "tuberculosis"], "weight": 35 },
+      { "answer": "pancreatitis", "aliases": ["pancreatic ascites", "pancreatic duct leak"], "weight": 35 },
+      { "answer": "budd chiari syndrome", "aliases": ["hepatic vein thrombosis", "budd chiari"], "weight": 40 },
+      { "answer": "ovarian tumor", "aliases": ["meigs syndrome", "ovarian fibroma", "meigs"], "weight": 50 }
+    ]
+  }
+]

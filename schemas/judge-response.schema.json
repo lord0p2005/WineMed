@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://winemed.example/schemas/judge-response.schema.json",
+  "title": "JudgeResponse",
+  "description": "Strict uniform judge object. The server additionally enforces cross-field rules: match must name an existing canonical key and copy its stored weight; novel needs weight 1-100; incorrect needs weight 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "matched_key", "weight", "rationale"],
+  "properties": {
+    "verdict": { "enum": ["match", "novel", "incorrect"] },
+    "matched_key": { "type": ["string", "null"] },
+    "weight": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "rationale": { "type": ["string", "null"] }
+  }
+}

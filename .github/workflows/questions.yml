@@ -1,0 +1,22 @@
+name: Question database check
+
+on:
+  push:
+    paths:
+      - "data/questions/**"
+      - "scripts/check-questions.mjs"
+  pull_request:
+    paths:
+      - "data/questions/**"
+      - "scripts/check-questions.mjs"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate pasted questions
+        run: node scripts/check-questions.mjs

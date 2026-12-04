@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://winemed.example/schemas/question.schema.json",
+  "title": "Question",
+  "description": "A trivia question with its pre-built answer key. Drafts from any source validate against this schema; only human-reviewed questions may be status=live.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "prompt_text", "topic", "source", "difficulty", "answer_key", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "prompt_text": { "type": "string", "minLength": 10, "maxLength": 300 },
+    "topic": { "type": "string", "minLength": 1 },
+    "subtopic": { "type": "string" },
+    "source": { "enum": ["pdf_doc_id", "llm", "web", "manual"] },
+    "source_ref": { "type": ["string", "null"], "description": "Document id / page range / URL for traceability." },
+    "difficulty": { "enum": ["student", "foundation"] },
+    "answer_key": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/answerEntry" }
+    },
+    "judge_rubric": { "type": ["string", "null"], "description": "Accept/reject guidance for the LLM answer judge." },
+    "status": { "enum": ["draft", "reviewed", "live", "rejected"] },
+    "evidence": { "type": ["string", "null"], "description": "Verbatim source support (quotes with pages)." },
+    "critic_notes": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["pass", "issues", "notes"],
+      "properties": {
+        "pass": { "type": "boolean" },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "detail"],
+            "properties": {
+              "type": { "enum": ["ambiguity", "incorrect_answer", "unsupported", "weight_implausible", "other"] },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "last_used_date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "created_at": { "type": ["string", "null"] },
+    "reviewed_at": { "type": ["string", "null"] },
+    "reviewed_by": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "answerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer", "aliases", "weight"],
+      "properties": {
+        "answer": { "type": "string", "minLength": 2, "maxLength": 120, "description": "Canonical answer, short noun phrase." },
+        "aliases": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "True synonyms, abbreviations and common spellings."
+        },
+        "weight": { "type": "integer", "minimum": 1, "maximum": 100, "description": "Rarity weight = carrots awarded. Higher = rarer." }
+      }
+    }
+  }
+}

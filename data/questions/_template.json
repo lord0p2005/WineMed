@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mytopic-001",
+    "prompt_text": "Name a cause of [condition].",
+    "topic": "mytopic",
+    "subtopic": "optional-subtopic",
+    "source": "manual",
+    "difficulty": "student",
+    "judge_rubric": "Accept specific, established causes. Reject vague answers like 'stress'. Reject clinically opposite terms.",
+    "status": "draft",
+    "answer_key": [
+      { "answer": "common answer", "aliases": ["synonym", "abbreviation"], "weight": 10 },
+      { "answer": "less common answer", "aliases": ["alternative spelling"], "weight": 30 },
+      { "answer": "rare answer", "aliases": ["eponym"], "weight": 60 }
+    ]
+  }
+]
