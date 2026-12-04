@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://winemed.example/schemas/generation-response.schema.json",
+  "title": "GenerationResponse",
+  "description": "Strict output of the question-generation LLM call for one text chunk.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["questions"],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prompt_text", "topic", "difficulty", "answer_key", "judge_rubric", "evidence"],
+        "properties": {
+          "prompt_text": { "type": "string", "minLength": 10, "maxLength": 300 },
+          "topic": { "type": "string", "minLength": 1 },
+          "difficulty": { "enum": ["student", "foundation"] },
+          "answer_key": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["answer", "aliases", "weight"],
+              "properties": {
+                "answer": { "type": "string", "minLength": 2, "maxLength": 120 },
+                "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "weight": { "type": "integer", "minimum": 1, "maximum": 100 }
+              }
+            }
+          },
+          "judge_rubric": { "type": "string", "minLength": 10 },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["quote", "page"],
+              "properties": {
+                "quote": { "type": "string", "minLength": 10, "description": "Verbatim quote from the supplied excerpt." },
+                "page": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

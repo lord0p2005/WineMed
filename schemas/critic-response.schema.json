@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://winemed.example/schemas/critic-response.schema.json",
+  "title": "CriticResponse",
+  "description": "Strict output of the automated critic pass. pass=true does NOT approve publication — a human must still review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "issues", "notes"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "detail"],
+        "properties": {
+          "type": { "enum": ["ambiguity", "incorrect_answer", "unsupported", "weight_implausible", "other"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
