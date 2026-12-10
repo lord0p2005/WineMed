@@ -10,6 +10,7 @@
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "prebuild": "npm run questions:build",
     "build": "next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/WineMed next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "pretest": "npm run questions:build",
     "test": "vitest run",
