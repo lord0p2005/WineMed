@@ -24,7 +24,7 @@ the full daily loop, fuzzy spelling, carrots, ranks, streaks and share scores.
 No account, no database, no API key required.
 
 ```bash
-npm test                 # 51 unit tests
+npm test                 # 52 unit tests
 npm run typecheck
 npm run build
 npm run questions:check  # validate the question database
@@ -53,7 +53,7 @@ pass human review before going live.
 | Daily set | Pure date-seeded selection (restart-proof), topic + difficulty mix | Persisted in `daily_sets`, recently-used avoided |
 | Judge cache | In-memory | `judge_cache` table, unique `(question_id, normalized_answer)` |
 | Double-award guard | In-memory session registry | `game_solves` table |
-| Review UI | Read-only notice | Full approve/edit/reject queue at `/review` |
+| Review UI | Read-only notice | Full approve/edit/reject queue at `/review` (needs a Node host) |
 | Banner | "Private demo · drafts pending human review" | None |
 
 > ⚠️ The seed questions are **unreviewed drafts**. Demo mode is for private
@@ -72,6 +72,9 @@ the client** — all LLM calls go through server routes.
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** service role key |
 | `REVIEW_TOKEN` | Bearer token for `/review` and `/api/review` |
+
+These apply only to the **server** build (Vercel). The GitHub Pages build ignores
+them — it has no server code.
 
 ### Supabase setup (live mode)
 
@@ -124,15 +127,15 @@ Import the drafts into Supabase (extend `scripts/import-seed.mjs` or insert the
 | Add-your-own question database | `data/questions/`, `docs/ADDING_QUESTIONS.md`, `scripts/check-questions.mjs` |
 | Rank ladder config (single file) | `src/lib/constants.ts` |
 | DB schema | `supabase/schema.sql` |
-| Minimal review UI | `src/app/review/page.tsx` |
+| Minimal review UI | needs a Node host (`src/app/review` is not in the Pages build) |
 
 ## Build order status
 
 1. ✅ Data model + **100 questions across 6 topics** with answer keys/weights (`data/questions/`, `supabase/schema.sql`)
 2. ✅ Daily 7-prompt loop + key-only scoring with fuzzy spelling
 3. ✅ Carrots + rank ladder UI (cumulative thresholds, claim highest reached)
-4. ✅ Gemini judge with deterministic cache (needs `GEMINI_API_KEY`)
-5. ✅ Minimal review UI + offline ingest CLI (needs Supabase for the queue)
+4. ✅ Gemini judge with deterministic cache (needs `GEMINI_API_KEY`, server build only)
+5. ✅ Minimal review UI + offline ingest CLI (needs Supabase + a Node host)
 6. ✅ Streaks, share score, no-account play (localStorage)
 7. ⏳ Live-rarity consensus — data model ready (`answer_observations`), not built
 8. ⏳ Internet-sourced questions + moderation — not built
@@ -161,7 +164,7 @@ Import the drafts into Supabase (extend `scripts/import-seed.mjs` or insert the
 ```
 data/questions/   the question database — one JSON file per topic (paste here!)
 src/
-  app/            Next.js App Router (game, /review, /api/daily, /api/answer, /api/review)
+  app/            Next.js App Router (game page; no server routes in the Pages build)
   components/     Game, QuestionCard, RankLadder, Summary, Disclaimer
   lib/
     constants.ts  rank ladder + game config (single source of truth)
@@ -169,9 +172,10 @@ src/
     question-bank.generated.ts  AUTO-GENERATED import manifest (do not edit)
     normalize.ts  answer normalization + abbreviation expansion
     fuzzy.ts      bounded Levenshtein + hypo-/hyper- confusable guard
-    scoring.ts    key/alias/fuzzy matching, reveal
+    scoring.ts    key/alias/fuzzy matching, reveal, negation guard
     daily.ts      deterministic date-seeded selection (pure, tested)
-    daily-service.ts  set persistence + orchestration
+    static-game.ts  browser-side daily set + answer checking (GitHub Pages)
+    daily-service.ts  set persistence + orchestration (server build)
     judge.ts      Gemini judge, temperature 0, responseSchema, cross-field validation
     store.ts      MemoryStore (demo) / SupabaseStore (live)
     player.ts     localStorage state, streaks, rank claims, share text
@@ -182,18 +186,47 @@ supabase/         schema.sql
 scripts/          build-question-bank.mjs, check-questions.mjs, import-seed.mjs
 tests/            vitest unit tests
 docs/             PROMPTS.md, PSEUDOCODE.md, ADDING_QUESTIONS.md
-.github/workflows/questions.yml  CI validation of pasted questions
+.github/workflows/  ci.yml (tests + typecheck), pages.yml (deploy), questions.yml
 ```
 
-**Answer keys never leave the server before a question is resolved.** The daily
-route sends prompts only; reveal happens after a correct answer or skip.
+In the server build, answer keys never leave the server before a question is
+resolved. In the static build the keys ship in the bundle (see below).
 
-## Deploy (Vercel)
+## Hosting on GitHub Pages (current setup)
+
+The site is a **static export**. GitHub Pages serves files only, so the API
+routes are gone and the game runs fully in the browser: the question bank, the
+daily set and answer checking are all bundled. That has two consequences:
+
+- **Answer keys are in the public JavaScript.** Fine for friends, not for a
+  ranked contest with prizes.
+- **No AI judge.** Scoring is key + alias + fuzzy spelling only. Off-key answers
+  get an honest "not in the answer key" message and can be retried.
+- **Progress is per browser** (localStorage). No accounts, no database.
+
+Enable it once: **Settings → Pages → Source: GitHub Actions**. Every push to
+`main` then runs the checks, builds `out/`, and deploys. The URL is
+`https://<user>.github.io/<repo>/`. The workflow sets
+`NEXT_PUBLIC_BASE_PATH=/<repo>` because a project page lives under the repo
+name. If you rename the repo, nothing changes — the path is read from the repo
+name at build time.
+
+Run it locally at the root path:
+
+```bash
+npm run dev        # no base path
+npm run build      # static export into out/
+```
+
+## Deploy with a server (Vercel — optional, for hidden keys + AI judge)
+
+Use this only if you later want server-side scoring. GitHub Pages cannot run
+the API routes.
 
 1. Push this repo to GitHub and import it in Vercel (framework: Next.js).
-2. Add the env vars above in Project Settings → Environment Variables.
-3. Deploy. For production integrity use live mode (Supabase) — serverless
-   instances don't share in-memory state.
+2. Remove `output: "export"` from `next.config.ts` and restore the `src/app/api`
+   routes and the `src/app/review` page (they are in git history before this change).
+3. Add the env vars above in Project Settings → Environment Variables.
 
 ## Medical accuracy guardrails
 
@@ -201,6 +234,7 @@ route sends prompts only; reveal happens after a correct answer or skip.
 - Only human-reviewed (`live`) questions enter production rotation.
 - Judge: temperature 0, structured JSON, cross-field validation, deterministic cache.
 - Fuzzy matching refuses clinically opposite pairs (hypo-/hyper-).
+- Negated answers ("not hypertension") never match the key.
 - CI validates every pasted question (ids, ≥3 answers, weights, draft status).
 - Visible disclaimer on every page.
 
