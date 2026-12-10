@@ -38,6 +38,14 @@ describe("matchAnswerKey", () => {
     expect(matchAnswerKey("hypotension", key)).toBeNull();
     expect(matchAnswerKey("", key)).toBeNull();
   });
+
+  it("never matches a negated answer (regression: 'not hypertension')", () => {
+    expect(matchAnswerKey("not hypertension", key)).toBeNull();
+    expect(matchAnswerKey("no evidence of hypertension", key)).toBeNull();
+    expect(matchAnswerKey("without hypertension", key)).toBeNull();
+    expect(matchAnswerKey("hypertension is not likely", key)).toBeNull();
+    expect(matchAnswerKey("it isn't a beta blocker", key)).toBeNull();
+  });
 });
 
 describe("revealKey", () => {

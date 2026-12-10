@@ -16,6 +16,33 @@ interface NormalizedEntry {
   forms: string[]; // normalized canonical + aliases
 }
 
+/**
+ * Words that reverse an answer. "not hypertension" is not "hypertension".
+ * Apostrophes are stripped by normalizeAnswer, so "isn't" arrives as "isnt".
+ */
+const NEGATIONS = new Set([
+  "not",
+  "no",
+  "never",
+  "without",
+  "non",
+  "none",
+  "negative",
+  "nor",
+  "isnt",
+  "arent",
+  "doesnt",
+  "dont",
+  "wont",
+  "cant",
+  "cannot",
+]);
+
+/** True when the answer contains a negation word. */
+export function isNegated(norm: string): boolean {
+  return norm.split(" ").some((w) => NEGATIONS.has(w));
+}
+
 function normalizeKey(key: AnswerEntry[]): NormalizedEntry[] {
   return key.map((entry) => ({
     entry,
@@ -41,6 +68,10 @@ export function matchAnswerKey(raw: string, key: AnswerEntry[]): KeyMatch | null
       }
     }
   }
+
+  // A negated answer must never reach the loose matchers below
+  // ("not hypertension" is not a synonym for "hypertension").
+  if (isNegated(norm)) return null;
 
   // 2) Fuzzy spelling tolerance across every canonical form and alias.
   const allForms = entries.flatMap(({ forms }) => forms);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { AnswerResponse, DailyResponse } from "@/lib/types";
+import { resolveAnswer, todayRound } from "@/lib/static-game";
 import { rankById, type Rank } from "@/lib/constants";
 import {
   applyAnswer,
@@ -30,10 +31,8 @@ export function Game() {
   const fetchDaily = useCallback(async () => {
     setLoadError(null);
     try {
-      const res = await fetch("/api/daily", { cache: "no-store" });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load today's round");
-      const d = data as DailyResponse;
+      // Static build: the bank and the daily set live in the browser.
+      const d = todayRound();
       setDaily(d);
       // Resume where the player left off (or jump to the summary if done).
       const saved = loadPlayer().days[d.date] ?? emptyDay();
@@ -99,14 +98,7 @@ export function Game() {
   async function sendAnswer(questionId: string, answer: string | null, skip = false): Promise<AnswerResponse> {
     setBusy(true);
     try {
-      const res = await fetch("/api/answer", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(skip ? { questionId, skip: true } : { questionId, answer }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Answer failed");
-      const resp = data as AnswerResponse;
+      const resp = resolveAnswer(questionId, answer ?? "", skip);
       const outcome = applyAnswer(player, date, questionIds, questionId, resp, Date.now());
       if (outcome.state !== player) commit(outcome.state);
       if (outcome.newBestRank) setNewBestRank(outcome.newBestRank);
@@ -178,7 +170,7 @@ export function Game() {
           <ul className="list-disc space-y-1.5 pl-5 text-ink-soft">
             <li>Seven prompts, shared by everyone, reset at UTC midnight.</li>
             <li>Type any valid answer — fuzzy spelling counts, abbreviations welcome.</li>
-            <li>Off-key answers are checked by an AI judge (when enabled) and cached, so scoring stays consistent.</li>
+            <li>Answers are checked against the key, then close spellings. Off-key answers can be retried.</li>
             <li>Carrots climb the ladder: 🩹 → 💉 → 🩺 → 🔪 → 🧑‍⚕️. You claim the highest rank you reach.</li>
             <li>No account needed — progress lives in this browser.</li>
           </ul>
@@ -254,7 +246,7 @@ function DemoBanner({ mode, judgeEnabled, bank }: { mode: "demo" | "live"; judge
   if (mode === "live") return null;
   return (
     <p className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-center text-xs font-semibold text-ink-soft">
-      Private demo · {bank.questions} draft questions across {bank.topics} topics pending human review · AI judge {judgeEnabled ? "on" : "offline"}
+      Private demo · {bank.questions} draft questions across {bank.topics} topics · key-matching {judgeEnabled ? "+ AI judge" : "only (no AI judge on this static site)"}
     </p>
   );
 }
