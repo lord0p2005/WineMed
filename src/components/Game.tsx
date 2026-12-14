@@ -1,8 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { AnswerResponse, DailyResponse } from "@/lib/types";
-import { resolveAnswer, todayRound } from "@/lib/static-game";
+import type { AnswerResponse, Question } from "@/lib/types";
+import { resolveAnswer, seedRound } from "@/lib/static-game";
+import { generateQuestions } from "@/lib/gemini-client";
+import { judgeWithKey } from "@/lib/judge";
+import {
+  clearSettings,
+  defaultSettings,
+  loadSettings,
+  saveSettings,
+  type GeminiSettings,
+} from "@/lib/settings";
+import {
+  clearRound,
+  loadRound,
+  recentPrompts,
+  saveRound,
+  type RoundSource,
+  type StoredRound,
+} from "@/lib/round-store";
+import { todayUTC } from "@/lib/daily";
 import { rankById, type Rank } from "@/lib/constants";
 import {
   applyAnswer,
@@ -15,40 +33,71 @@ import {
 } from "@/lib/player";
 import { QuestionCard } from "./QuestionCard";
 import { RankLadder, RankStrip } from "./RankLadder";
+import { SettingsPanel } from "./SettingsPanel";
 import { Summary } from "./Summary";
 
 export function Game() {
   const [mounted, setMounted] = useState(false);
   const [player, setPlayer] = useState<PlayerState>(defaultPlayer);
-  const [daily, setDaily] = useState<DailyResponse | null>(null);
+  const [settings, setSettings] = useState<GeminiSettings>(defaultSettings);
+  const [round, setRound] = useState<StoredRound | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [genError, setGenError] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [newBestRank, setNewBestRank] = useState<Rank | null>(null);
   const [view, setView] = useState<"round" | "summary">("round");
   const [step, setStep] = useState(0);
 
-  const fetchDaily = useCallback(async () => {
+  /** Load today's round: cached Gemini set, else generate 7, else built-in bank. */
+  const loadGame = useCallback(async (force = false) => {
     setLoadError(null);
-    try {
-      // Static build: the bank and the daily set live in the browser.
-      const d = todayRound();
-      setDaily(d);
-      // Resume where the player left off (or jump to the summary if done).
-      const saved = loadPlayer().days[d.date] ?? emptyDay();
-      const firstOpen = d.questions.findIndex((q) => !saved.results[q.id]);
-      setStep(firstOpen === -1 ? d.questions.length - 1 : firstOpen);
-      if (saved.finishedAt) setView("summary");
-    } catch (err) {
-      setLoadError(err instanceof Error ? err.message : "Failed to load today's round");
+    setGenError(null);
+    const cfg = loadSettings();
+    setSettings(cfg);
+    const date = todayUTC();
+
+    if (!force) {
+      const stored = loadRound(date);
+      if (stored) {
+        setRound(stored);
+        return;
+      }
     }
+
+    if (cfg.apiKey.trim()) {
+      setGenerating(true);
+      try {
+        const questions = await generateQuestions(cfg, date, { avoidPrompts: recentPrompts(date) });
+        const next: StoredRound = { date, source: "gemini", questions, createdAt: Date.now() };
+        saveRound(next);
+        setRound(next);
+        return;
+      } catch (err) {
+        setGenError(err instanceof Error ? err.message : "Gemini did not answer.");
+      } finally {
+        setGenerating(false);
+      }
+    }
+
+    setRound({ date, source: "bank", questions: seedRound(date), createdAt: Date.now() });
   }, []);
 
   useEffect(() => {
     setPlayer(loadPlayer());
     setMounted(true);
-    void fetchDaily();
-  }, [fetchDaily]);
+    void loadGame();
+  }, [loadGame]);
+
+  // Resume where the player left off (or jump to the summary if done).
+  useEffect(() => {
+    if (!round) return;
+    const saved = loadPlayer().days[round.date] ?? emptyDay();
+    const firstOpen = round.questions.findIndex((q) => !saved.results[q.id]);
+    setStep(firstOpen === -1 ? round.questions.length - 1 : firstOpen);
+    setView(saved.finishedAt ? "summary" : "round");
+  }, [round]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -60,24 +109,39 @@ export function Game() {
     setPlayer(next);
   }, []);
 
-  if (!mounted || (!daily && !loadError)) {
+  const saveKey = useCallback((next: GeminiSettings) => {
+    saveSettings(next);
+    setSettings(next);
+    setGenError(null);
+  }, []);
+
+  const removeKey = useCallback(() => {
+    clearSettings();
+    setSettings(defaultSettings());
+    setGenError(null);
+  }, []);
+
+  if (!mounted || (!round && !loadError)) {
     return (
       <div className="space-y-4 py-10" aria-busy="true">
         <div className="h-10 animate-pulse rounded-2xl bg-ink/10" />
         <div className="h-48 animate-pulse rounded-3xl bg-ink/10" />
         <div className="h-32 animate-pulse rounded-3xl bg-ink/10" />
+        <p className="text-center text-sm font-semibold text-ink-soft">
+          {generating ? "Making 7 questions with Gemini…" : "Loading today's round…"}
+        </p>
       </div>
     );
   }
 
-  if (loadError || !daily) {
+  if (loadError || !round) {
     return (
       <div className="py-16 text-center">
         <p className="text-4xl" aria-hidden="true">🩺</p>
         <h1 className="mt-3 text-2xl font-extrabold">Couldn't load today's round</h1>
         <p className="mt-2 text-sm text-ink-soft">{loadError}</p>
         <button
-          onClick={() => void fetchDaily()}
+          onClick={() => void loadGame(true)}
           className="mt-5 rounded-2xl bg-carrot px-6 py-3 font-extrabold text-white transition hover:bg-carrot-deep"
         >
           Try again
@@ -86,20 +150,29 @@ export function Game() {
     );
   }
 
-  const date = daily.date;
+  const date = round.date;
+  const questions = round.questions;
+  const source: RoundSource = round.source;
   const day = player.days[date] ?? emptyDay();
-  const questionIds = daily.questions.map((q) => q.id);
+  const questionIds = questions.map((q) => q.id);
   const finished = day.finishedAt !== null;
   const started = day.startedAt !== null;
-  const activeIndex = Math.min(step, daily.questions.length - 1);
-  const question = daily.questions[activeIndex];
-  const isLast = activeIndex === daily.questions.length - 1;
+  const activeIndex = Math.min(step, questions.length - 1);
+  const question = questions[activeIndex];
+  const isLast = activeIndex === questions.length - 1;
+  const hasAnswers = Object.keys(day.results).length > 0;
 
-  async function sendAnswer(questionId: string, answer: string | null, skip = false): Promise<AnswerResponse> {
+  async function sendAnswer(q: Question, answer: string | null, skip = false): Promise<AnswerResponse> {
     setBusy(true);
     try {
-      const resp = resolveAnswer(questionId, answer ?? "", skip);
-      const outcome = applyAnswer(player, date, questionIds, questionId, resp, Date.now());
+      const cfg = settings;
+      const resp = await resolveAnswer(q, answer ?? "", {
+        skip,
+        judge: cfg.apiKey.trim()
+          ? (question, raw) => judgeWithKey({ apiKey: cfg.apiKey, model: cfg.model }, question, raw)
+          : undefined,
+      });
+      const outcome = applyAnswer(player, date, questionIds, q.id, resp, Date.now());
       if (outcome.state !== player) commit(outcome.state);
       if (outcome.newBestRank) setNewBestRank(outcome.newBestRank);
       return resp;
@@ -108,13 +181,18 @@ export function Game() {
     }
   }
 
+  async function regenerate() {
+    clearRound(date);
+    await loadGame(true);
+  }
+
   /* ── Summary ───────────────────────────────────────────────────── */
   if (finished && view === "summary") {
     return (
       <Summary
         date={date}
         day={day}
-        questions={daily.questions}
+        questions={questions}
         bank={player.bank}
         streak={player.streak}
         newBestRank={newBestRank}
@@ -126,7 +204,7 @@ export function Game() {
   /* ── Intro ─────────────────────────────────────────────────────── */
   if (!started) {
     const bestRank = rankById(player.bestRankId);
-    const topics = [...new Set(daily.questions.map((q) => q.topic))];
+    const topics = [...new Set(questions.map((q) => q.topic))];
     return (
       <div className="animate-enter space-y-4 py-6">
         <header className="text-center">
@@ -138,7 +216,7 @@ export function Game() {
           </p>
         </header>
 
-        <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} bank={daily.bank} />
+        <RoundBanner source={source} judgeEnabled={Boolean(settings.apiKey.trim())} questions={questions.length} />
 
         <div className="grid grid-cols-3 gap-3">
           <Stat label="Streak" value={`🔥 ${player.streak}`} />
@@ -150,7 +228,7 @@ export function Game() {
           <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
             {new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}
           </p>
-          <p className="mt-2 text-2xl font-extrabold">7 open-ended prompts</p>
+          <p className="mt-2 text-2xl font-extrabold">{questions.length} open-ended prompts</p>
           <p className="mt-1 text-sm font-semibold capitalize text-ink-soft">{topics.join(" · ")}</p>
           <button
             onClick={() => commit({ ...player, days: { ...player.days, [date]: { ...emptyDay(), startedAt: Date.now() } } })}
@@ -163,14 +241,29 @@ export function Game() {
           </p>
         </div>
 
+        <SettingsPanel
+          settings={settings}
+          onSave={saveKey}
+          onClear={removeKey}
+          onRegenerate={() => void regenerate()}
+          canRegenerate={!hasAnswers}
+          generating={generating}
+          source={source}
+          error={genError}
+        />
+
         <RankLadder total={player.bank} />
 
         <div className="rounded-3xl border border-ink/10 bg-paper p-5 text-sm shadow-sm">
           <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-soft">How to play</h2>
           <ul className="list-disc space-y-1.5 pl-5 text-ink-soft">
-            <li>Seven prompts, shared by everyone, reset at UTC midnight.</li>
+            <li>Seven prompts, reset at UTC midnight.</li>
             <li>Type any valid answer — fuzzy spelling counts, abbreviations welcome.</li>
-            <li>Answers are checked against the key, then close spellings. Off-key answers can be retried.</li>
+            <li>
+              {settings.apiKey.trim()
+                ? "Answers are checked against the key, then close spellings, then the Gemini judge."
+                : "Answers are checked against the key, then close spellings."}
+            </li>
             <li>Carrots climb the ladder: 🩹 → 💉 → 🩺 → 🔪 → 🧑‍⚕️. You claim the highest rank you reach.</li>
             <li>No account needed — progress lives in this browser.</li>
           </ul>
@@ -197,7 +290,7 @@ export function Game() {
 
       <div className="flex items-center justify-between gap-3">
         <ol className="flex gap-1.5" aria-label="Round progress">
-          {daily.questions.map((q, i) => {
+          {questions.map((q, i) => {
             const r = day.results[q.id];
             const cls = r
               ? r.status === "solved"
@@ -215,20 +308,20 @@ export function Game() {
       <QuestionCard
         key={question.id}
         index={activeIndex}
-        total={daily.questions.length}
+        total={questions.length}
         question={question}
         result={day.results[question.id] ?? null}
         busy={busy}
         isLast={isLast}
-        onSubmit={(answer) => sendAnswer(question.id, answer)}
-        onSkip={() => sendAnswer(question.id, null, true)}
+        onSubmit={(answer) => sendAnswer(question, answer)}
+        onSkip={() => sendAnswer(question, null, true)}
         onNext={() => {
           if (isLast) setView("summary");
           else setStep(activeIndex + 1);
         }}
       />
 
-      <DemoBanner mode={daily.mode} judgeEnabled={daily.judgeEnabled} bank={daily.bank} />
+      <RoundBanner source={source} judgeEnabled={Boolean(settings.apiKey.trim())} questions={questions.length} />
     </div>
   );
 }
@@ -242,11 +335,19 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function DemoBanner({ mode, judgeEnabled, bank }: { mode: "demo" | "live"; judgeEnabled: boolean; bank: { questions: number; topics: number } }) {
-  if (mode === "live") return null;
+function RoundBanner({
+  source,
+  judgeEnabled,
+  questions,
+}: {
+  source: RoundSource;
+  judgeEnabled: boolean;
+  questions: number;
+}) {
   return (
     <p className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-center text-xs font-semibold text-ink-soft">
-      Private demo · {bank.questions} draft questions across {bank.topics} topics · key-matching {judgeEnabled ? "+ AI judge" : "only (no AI judge on this static site)"}
+      {source === "gemini" ? `Gemini round · ${questions} fresh questions` : `Built-in bank · ${questions} questions`} ·{" "}
+      {judgeEnabled ? "AI judge on" : "AI judge off"}
     </p>
   );
 }
