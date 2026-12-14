@@ -24,7 +24,7 @@ the full daily loop, fuzzy spelling, carrots, ranks, streaks and share scores.
 No account, no database, no API key required.
 
 ```bash
-npm test                 # 52 unit tests
+npm test                 # 72 unit tests
 npm run typecheck
 npm run build
 npm run questions:check  # validate the question database
@@ -49,7 +49,7 @@ pass human review before going live.
 
 | | Demo (default) | Live (Supabase configured) |
 |---|---|---|
-| Questions | 100 **drafts** across 6 topics from `data/questions/` | Only `status='live'` (human-reviewed) questions |
+| Questions | 100 **drafts** across 6 topics from `data/questions/` (or 7 made by Gemini in the browser) | Only `status='live'` (human-reviewed) questions |
 | Daily set | Pure date-seeded selection (restart-proof), topic + difficulty mix | Persisted in `daily_sets`, recently-used avoided |
 | Judge cache | In-memory | `judge_cache` table, unique `(question_id, normalized_answer)` |
 | Double-award guard | In-memory session registry | `game_solves` table |
@@ -72,9 +72,6 @@ the client** — all LLM calls go through server routes.
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** service role key |
 | `REVIEW_TOKEN` | Bearer token for `/review` and `/api/review` |
-
-These apply only to the **server** build (Vercel). The GitHub Pages build ignores
-them — it has no server code.
 
 ### Supabase setup (live mode)
 
@@ -134,8 +131,8 @@ Import the drafts into Supabase (extend `scripts/import-seed.mjs` or insert the
 1. ✅ Data model + **100 questions across 6 topics** with answer keys/weights (`data/questions/`, `supabase/schema.sql`)
 2. ✅ Daily 7-prompt loop + key-only scoring with fuzzy spelling
 3. ✅ Carrots + rank ladder UI (cumulative thresholds, claim highest reached)
-4. ✅ Gemini judge with deterministic cache (needs `GEMINI_API_KEY`, server build only)
-5. ✅ Minimal review UI + offline ingest CLI (needs Supabase + a Node host)
+4. ✅ Gemini judge + browser-side round generation (7 questions per call)
+5. ✅ Minimal review UI + offline ingest CLI (needs Supabase for the queue)
 6. ✅ Streaks, share score, no-account play (localStorage)
 7. ⏳ Live-rarity consensus — data model ready (`answer_observations`), not built
 8. ⏳ Internet-sourced questions + moderation — not built
@@ -164,19 +161,22 @@ Import the drafts into Supabase (extend `scripts/import-seed.mjs` or insert the
 ```
 data/questions/   the question database — one JSON file per topic (paste here!)
 src/
-  app/            Next.js App Router (game page; no server routes in the Pages build)
-  components/     Game, QuestionCard, RankLadder, Summary, Disclaimer
+  app/            Next.js App Router (game, /review, /api/daily, /api/answer, /api/review)
+  components/     Game, QuestionCard, RankLadder, Summary, Disclaimer, SettingsPanel
   lib/
     constants.ts  rank ladder + game config (single source of truth)
     questions.ts  loads the auto-generated bank manifest
     question-bank.generated.ts  AUTO-GENERATED import manifest (do not edit)
     normalize.ts  answer normalization + abbreviation expansion
     fuzzy.ts      bounded Levenshtein + hypo-/hyper- confusable guard
-    scoring.ts    key/alias/fuzzy matching, reveal, negation guard
+    scoring.ts    key/alias/fuzzy matching, reveal
     daily.ts      deterministic date-seeded selection (pure, tested)
-    static-game.ts  browser-side daily set + answer checking (GitHub Pages)
-    daily-service.ts  set persistence + orchestration (server build)
+    daily-service.ts  set persistence + orchestration
     judge.ts      Gemini judge, temperature 0, responseSchema, cross-field validation
+    gemini-client.ts  browser round generation (7 at once) + parsing rules
+    static-game.ts    browser round + scoring path (bank or Gemini)
+    round-store.ts    today's Gemini round cached per UTC date
+    settings.ts       the player's Gemini key + model (localStorage)
     store.ts      MemoryStore (demo) / SupabaseStore (live)
     player.ts     localStorage state, streaks, rank claims, share text
     session.ts    anonymous cookie + rate limit
@@ -186,22 +186,54 @@ supabase/         schema.sql
 scripts/          build-question-bank.mjs, check-questions.mjs, import-seed.mjs
 tests/            vitest unit tests
 docs/             PROMPTS.md, PSEUDOCODE.md, ADDING_QUESTIONS.md
-.github/workflows/  ci.yml (tests + typecheck), pages.yml (deploy), questions.yml
+.github/workflows/questions.yml  CI validation of pasted questions
 ```
 
-In the server build, answer keys never leave the server before a question is
-resolved. In the static build the keys ship in the bundle (see below).
+**In server mode, answer keys never leave the server before a question is
+resolved.** The daily route sends prompts only; reveal happens after a correct
+answer or skip. On the static Pages build the round is in the browser.
+
+## Gemini in the browser (how the daily 7 are made)
+
+The static site has no server, so **the player's own Gemini key** makes the
+round: paste it once in **🔑 Gemini settings** on the start screen. It is saved
+in that browser only (`localStorage`), never in the repo, and never in the
+build. One `generateContent` call returns **all 7 questions at once** as JSON
+(`responseSchema`): prompt, topic, difficulty, rubric and an answer key with 3–6
+entries and rarity weights.
+
+What the code checks before a round is accepted:
+
+- exactly 7 questions, no repeated prompt, each prompt 10–300 chars;
+- each answer key has at least 3 usable entries, answers deduped, weights
+  clamped to 1–100;
+- one wrong field throws, and the game shows the built-in bank instead of a
+  broken round.
+
+After that the round is saved for its UTC date, so a reload costs no API call
+and the set cannot change mid-day. `Make 7 new questions` replaces today's set
+only before the first answer. The judge uses the same key: key match → fuzzy
+spelling → Gemini. A failed judge call never scores the answer wrong.
+
+**The trade-off is honest:** a browser key is readable by anyone who uses that
+browser, and the generated answer keys are visible in the page. Fine for friends.
+For a hidden key, host the app on a server (Vercel, below) and use
+`GEMINI_API_KEY` there.
+
+Get a key at <https://aistudio.google.com/apikey>. Give it the free tier; the
+round needs one call per day per player.
 
 ## Hosting on GitHub Pages (current setup)
 
 The site is a **static export**. GitHub Pages serves files only, so the API
-routes are gone and the game runs fully in the browser: the question bank, the
-daily set and answer checking are all bundled. That has two consequences:
+routes are gone and the game runs fully in the browser: the round, the answer
+checking and the optional Gemini calls. That has these consequences:
 
-- **Answer keys are in the public JavaScript.** Fine for friends, not for a
-  ranked contest with prizes.
-- **No AI judge.** Scoring is key + alias + fuzzy spelling only. Off-key answers
-  get an honest "not in the answer key" message and can be retried.
+- **Answer keys are in the public JavaScript** (the built-in bank) or in the
+  player's browser (the Gemini round). Fine for friends, not for a ranked
+  contest with prizes.
+- **The AI judge uses the player's key.** Without a key, scoring is key + alias
+  + fuzzy spelling, and off-key answers can be retried.
 - **Progress is per browser** (localStorage). No accounts, no database.
 
 Enable it once: **Settings → Pages → Source: GitHub Actions**. Every push to
@@ -225,7 +257,7 @@ the API routes.
 
 1. Push this repo to GitHub and import it in Vercel (framework: Next.js).
 2. Remove `output: "export"` from `next.config.ts` and restore the `src/app/api`
-   routes and the `src/app/review` page (they are in git history before this change).
+   routes and the `src/app/review` page.
 3. Add the env vars above in Project Settings → Environment Variables.
 
 ## Medical accuracy guardrails
@@ -234,7 +266,6 @@ the API routes.
 - Only human-reviewed (`live`) questions enter production rotation.
 - Judge: temperature 0, structured JSON, cross-field validation, deterministic cache.
 - Fuzzy matching refuses clinically opposite pairs (hypo-/hyper-).
-- Negated answers ("not hypertension") never match the key.
 - CI validates every pasted question (ids, ≥3 answers, weights, draft status).
 - Visible disclaimer on every page.
 
