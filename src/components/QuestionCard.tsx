@@ -43,7 +43,7 @@ export function QuestionCard({ index, total, question, result, busy, isLast, onS
         setValue("");
       }
     } catch {
-      setFeedback({ kind: "error", text: "Network hiccup — your answer wasn't scored. Try again." });
+      setFeedback({ kind: "error", text: "Something went wrong — your answer wasn't scored. Try again." });
     }
   }
 
@@ -53,7 +53,7 @@ export function QuestionCard({ index, total, question, result, busy, isLast, onS
     try {
       await onSkip();
     } catch {
-      setFeedback({ kind: "error", text: "Network hiccup — try again." });
+      setFeedback({ kind: "error", text: "Something went wrong — try again." });
     }
   }
 
