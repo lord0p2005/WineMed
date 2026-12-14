@@ -1,10 +1,11 @@
 /**
- * Server-side LLM answer judge (step 4) — Google Gemini.
- * Temperature 0, structured JSON via responseSchema, cross-field validation,
- * deterministic cache. Prompt mirrored in prototype/prompts.py.
- * NEVER import this from client code — the API key stays on the server.
+ * LLM answer judge (step 4) — Google Gemini.
+ * Temperature 0, structured JSON via responseSchema, cross-field validation.
+ * The prompt is shared by the server route and the static GitHub Pages build.
+ * On the static site the key lives in the player's browser (see settings.ts).
  *
- * Env: GEMINI_API_KEY (or GOOGLE_API_KEY), GEMINI_JUDGE_MODEL (default gemini-2.5-flash).
+ * Env (server mode): GEMINI_API_KEY (or GOOGLE_API_KEY), GEMINI_JUDGE_MODEL
+ * (default gemini-2.5-flash).
  */
 import type { AnswerEntry, JudgeResult, Question } from "./types";
 import { normalizeAnswer } from "./normalize";
@@ -95,13 +96,17 @@ export function judgeEnabled(): boolean {
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
-/** One judge call. Throws on API/parse/validation failure — caller must not cache failures. */
-export async function judgeAnswer(question: Question, answer: string): Promise<JudgeResult> {
-  const key = apiKey();
-  if (!key) throw new Error("GEMINI_API_KEY is not set");
-  const model = process.env.GEMINI_JUDGE_MODEL || "gemini-2.5-flash";
+/** One judge call with an explicit key (used by the static build). */
+export async function judgeWithKey(
+  cfg: { apiKey: string; model?: string },
+  question: Question,
+  answer: string,
+): Promise<JudgeResult> {
+  const key = cfg.apiKey.trim();
+  if (!key) throw new Error("No Gemini API key");
+  const model = cfg.model?.trim() || "gemini-2.5-flash";
 
-  const res = await fetch(`${GEMINI_BASE}/${model}:generateContent`, {
+  const res = await fetch(`${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     signal: AbortSignal.timeout(20_000),
@@ -119,6 +124,7 @@ export async function judgeAnswer(question: Question, answer: string): Promise<J
   if (!res.ok) {
     throw new Error(`Gemini judge HTTP ${res.status}`);
   }
+
   const data = (await res.json()) as {
     candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[];
   };
@@ -132,4 +138,11 @@ export async function judgeAnswer(question: Question, answer: string): Promise<J
     throw new Error("judge returned non-JSON content");
   }
   return validateJudgeResponse(parsed, question.answer_key);
+}
+
+/** Server-mode judge: reads the key from the environment. */
+export async function judgeAnswer(question: Question, answer: string): Promise<JudgeResult> {
+  const key = apiKey();
+  if (!key) throw new Error("GEMINI_API_KEY is not set");
+  return judgeWithKey({ apiKey: key, model: process.env.GEMINI_JUDGE_MODEL }, question, answer);
 }
